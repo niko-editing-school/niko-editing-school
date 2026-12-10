@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niko Editing School | Video Editing, 3D, AI &amp; YouTube Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syncopate (Display), Space Grotesk (Body), JetBrains Mono (Studio Timecode/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           BASE DESIGN TOKENS & STUDIO BACKGROUND
+           ========================================================= */
+        :root {
+            --bg-dark: #09090B;
+            --card-dark: #141417;
+            --accent-orange: #F97316;
+            --accent-glow: rgba(249, 115, 22, 0.35);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-dark);
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        .font-mono-studio {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle Editing Timeline Grid Background */
+        .studio-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Orange CTA Glows */
+        .glow-orange {
+            box-shadow: 0 0 24px rgba(249, 115, 22, 0.32);
+        }
+
+        .glow-orange-hover:hover {
+            box-shadow: 0 0 38px rgba(249, 115, 22, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           INTERACTIVE CARDS WITH MOUSE-TRACKING SPOTLIGHT
+           ========================================================= */
+        .course-card {
+            position: relative;
+            background: linear-gradient(165deg, #17171B 0%, #101013 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(249, 115, 22, 0.14),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .course-card:hover::before {
+            opacity: 1;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(249, 115, 22, 0.55);
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(249, 115, 22, 0.14);
+        }
+
+        .course-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================================
+           BESPOKE CARD MINI-TEMPLATE ANIMATIONS
+           ========================================================= */
+        /* Card 1: Kinetic Caption Pulse */
+        @keyframes captionPop {
+            0%, 100% { transform: scale(1); color: #F97316; text-shadow: 0 0 14px rgba(249,115,22,0.55); }
+            50% { transform: scale(1.06); color: #FDBA74; text-shadow: 0 0 22px rgba(249,115,22,0.85); }
+        }
+        .anim-caption-pop {
+            animation: captionPop 2.2s ease-in-out infinite;
+        }
+
+        /* Card 2 & 7: Audio Waveform & EQ Bars */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.28); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqBounce 1.15s ease-in-out infinite;
+        }
+
+        /* Card 3: Premiere Pro Playhead Scrub */
+        @keyframes playheadScrub {
+            0% { left: 8%; }
+            50% { left: 88%; }
+            100% { left: 8%; }
+        }
+        .anim-playhead {
+            animation: playheadScrub 5.2s ease-in-out infinite;
+        }
+
+        /* Card 4: After Effects Keyframe Glide */
+        @keyframes keyframePulse {
+            0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.7; }
+            50% { transform: rotate(45deg) scale(1.28); opacity: 1; }
+        }
+        .anim-keyframe {
+            animation: keyframePulse 2.4s ease-in-out infinite;
+        }
+
+        /* Card 5: Blender 3D Rotating Cube */
+        .cube-scene {
+            perspective: 420px;
+            width: 58px;
+            height: 58px;
+        }
+        .cube-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinCube 8.5s linear infinite;
+        }
+        @keyframes spinCube {
+            0% { transform: rotateX(-22deg) rotateY(0deg); }
+            100% { transform: rotateX(-22deg) rotateY(360deg); }
+        }
+        .cube-face {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border: 1.5px solid rgba(249, 115, 22, 0.85);
+            background: rgba(249, 115, 22, 0.12);
+            box-shadow: inset 0 0 12px rgba(249, 115, 22, 0.2);
+        }
+        .face-front  { transform: rotateY(0deg) translateZ(29px); }
+        .face-back   { transform: rotateY(180deg) translateZ(29px); }
+        .face-right  { transform: rotateY(90deg) translateZ(29px); }
+        .face-left   { transform: rotateY(-90deg) translateZ(29px); }
+        .face-top    { transform: rotateX(90deg) translateZ(29px); }
+        .face-bottom { transform: rotateX(-90deg) translateZ(29px); }
+
+        /* Card 6: AI Stick Figure Wave */
+        @keyframes stickWave {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(16deg); }
+        }
+        .stick-arm {
+            transform-origin: 24px 23px;
+            animation: stickWave 1.4s ease-in-out infinite;
+        }
+
+        /* Card 8: YouTube Monetization Line Draw */
+        @keyframes drawCurve {
+            0% { stroke-dashoffset: 240; }
+            65%, 100% { stroke-dashoffset: 0; }
+        }
+        .yt-curve {
+            stroke-dasharray: 240;
+            animation: drawCurve 3.4s ease-out infinite;
+        }
+
+        /* Footer Scrolling Ticker */
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 28s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* =========================================================
+           MODAL BACKDROP & PANEL TRANSITIONS
+           ========================================================= */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.95) translateY(14px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.is-open .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Custom Dark Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+
+        /* Filter Pill Active State */
+        .filter-btn.active {
+            background-color: #F97316;
+            color: #09090B;
+            border-color: #F97316;
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.35);
+        }
+
+        /* Modal Interactive Tab Active State */
+        .studio-tab.active {
+            background-color: rgba(249, 115, 22, 0.18);
+            border-color: rgba(249, 115, 22, 0.75);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="studio-grid-bg min-h-screen flex flex-col selection:bg-orange-500 selection:text-zinc-950">
+
+    <!-- =========================================================
+         1. LAUNCH PROMOTIONAL PACKAGE TOP RIBBON
+         ========================================================= -->
+    <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-zinc-950 text-[11px] sm:text-xs font-extrabold tracking-wide py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>Every program below is discounted for launch + includes Lifetime Support, Guidance &amp; Chances to Work Together</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. STICKY STUDIO HEADER BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-[#09090B]/92 backdrop-blur-xl border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Emblem & Wordmark -->
+            <a href="#" class="flex items-center gap-3 group flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-zinc-900 border border-orange-500/50 flex items-center justify-center shadow-[0_0_16px_rgba(249,115,22,0.3)] group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="nikoEmblemGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FDBA74"/>
+                                <stop offset="50%" stop-color="#F97316"/>
+                                <stop offset="100%" stop-color="#EA580C"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M8 28V8L14 11.5V28H8Z" fill="url(#nikoEmblemGrad)"/>
+                        <path d="M14 11.5L26 24.5V8L31 11V28L25 25L14 13.5V11.5Z" fill="#FFFFFF"/>
+                        <polygon points="15,13 24,18 15,23" fill="#F97316"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display text-xs sm:text-sm font-bold tracking-wider text-white block leading-none">
+                        NIKO <span class="text-orange-500">EDITING</span> SCHOOL
+                    </span>
+                    <span class="text-[10px] font-mono-studio text-zinc-400 tracking-widest uppercase">
+                        Pr • Ae • Blender • AI • YouTube
+                    </span>
+                </div>
+            </a>
+
+            <!-- Center Live Decreasing 50-Day Deal Timecode Countdown & Stack Pills -->
+            <div class="hidden sm:flex items-center gap-3">
+                <div class="flex items-center gap-2 sm:gap-2.5 bg-zinc-900/95 border border-zinc-800 hover:border-orange-500/45 px-3 py-1.5 rounded-xl shadow-[0_0_16px_rgba(249,115,22,0.12)] transition-colors" title="Live Decreasing 50-Day Deal Countdown">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0 shadow-[0_0_8px_rgba(249,115,22,0.85)]"></span>
+                    <span class="hidden md:inline text-[10px] font-mono-studio font-bold text-zinc-400 uppercase tracking-widest">PROMO</span>
+                    <div class="flex items-center gap-1 font-mono-studio tabular-nums">
+                        <div class="flex flex-col items-center">
+                            <span id="cd-days" class="text-xs sm:text-sm font-bold text-orange-400 leading-none tracking-wider">49</span>
+                            <span class="text-[8px] text-zinc-500 font-semibold uppercase tracking-wider mt-0.5 leading-none">DAYS</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-orange-500/60 -mt-2.5 leading-none">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-hours" class="text-xs sm:text-sm font-bold text-orange-400 leading-none tracking-wider">23</span>
+                            <span class="text-[8px] text-zinc-500 font-semibold uppercase tracking-wider mt-0.5 leading-none">HRS</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-orange-500/60 -mt-2.5 leading-none">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-mins" class="text-xs sm:text-sm font-bold text-orange-400 leading-none tracking-wider">59</span>
+                            <span class="text-[8px] text-zinc-500 font-semibold uppercase tracking-wider mt-0.5 leading-none">MIN</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-orange-500/60 -mt-2.5 leading-none">:</span>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-secs" class="text-xs sm:text-sm font-bold text-orange-400 leading-none tracking-wider">59</span>
+                            <span class="text-[8px] text-zinc-500 font-semibold uppercase tracking-wider mt-0.5 leading-none">SEC</span>
+                        </div>
+                    </div>
+                    <span class="hidden lg:inline text-[9px] font-mono-studio text-zinc-500 uppercase tracking-wider border-l border-zinc-800 pl-2">50D DEAL</span>
+                </div>
+                <div class="hidden xl:flex items-center gap-1.5 text-[10px] font-mono-studio font-bold">
+                    <span class="px-2 py-1 rounded bg-[#00005B]/70 border border-[#9999FF]/30 text-[#9999FF]">Pr</span>
+                    <span class="px-2 py-1 rounded bg-[#00005B]/70 border border-[#D896FF]/30 text-[#D896FF]">Ae</span>
+                    <span class="px-2 py-1 rounded bg-orange-500/15 border border-orange-500/35 text-orange-400">3D</span>
+                    <span class="px-2 py-1 rounded bg-purple-500/15 border border-purple-500/35 text-purple-300">AI</span>
+                </div>
+            </div>
+
+            <!-- Right YouTube & Telegram CTAs -->
+            <div class="flex items-center gap-2">
+                <a href="https://www.youtube.com/@niko_editingschool" target="_blank" rel="noopener noreferrer"
+                   title="Watch Free Tutorials on YouTube (@niko_editingschool)"
+                   class="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-red-500/50 text-zinc-200 hover:text-white font-bold text-xs px-3 py-2.5 rounded-xl transition-all">
+                    <svg class="w-4 h-3.5 flex-shrink-0" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                        <rect width="28" height="20" rx="5" fill="#FF0000"/>
+                        <polygon points="11.2,5.5 19.2,10 11.2,14.5" fill="#FFFFFF"/>
+                    </svg>
+                    <span class="hidden sm:inline">YouTube</span>
+                </a>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition-all uppercase">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    <span>Join Free Telegram</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         3. MAIN CONTENT CONTAINER
+         ========================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+        <!-- =====================================================
+             HERO SECTION & PROOF METRICS
+             ===================================================== -->
+        <section class="relative rounded-3xl bg-gradient-to-br from-[#141418] via-[#101013] to-[#09090B] border border-zinc-800/90 p-6 sm:p-8 lg:p-10 overflow-hidden shadow-2xl">
+            <!-- Subtle Ambient Orange Rim Light -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-orange-500/12 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-28 -left-20 w-72 h-72 rounded-full bg-orange-600/10 blur-3xl"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Hero Copy & Benefit Pills -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono-studio font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 border border-orange-500/35 px-3 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
+                            ADVANCED VIDEO EDITING ON REAL EXERCISES
+                        </span>
+                        <span class="text-[11px] font-mono-studio font-bold uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/35 px-3 py-1 rounded-full">
+                            PROMOTIONAL LAUNCH PRICING
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight tracking-tight">
+                        MASTER EDITING, 3D &amp; AI <span class="text-orange-500">LIKE A PRO.</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
+                        Built for laptop &amp; PC creators who want real results. Learn Premiere Pro, After Effects, Blender 3D, AI Video Editing, Sound Design, and YouTube Growth through real exercises, free software &amp; assets, and <strong class="text-white">lifetime mentorship</strong> inside our Telegram community.
+                    </p>
+
+                    <!-- 4-Pill Hero Benefit Container (100% Inline SVGs — Always Visible) -->
+                    <div class="bg-[#0B0B0E]/90 border border-zinc-800 rounded-2xl p-3 max-w-2xl">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-3 py-2 rounded-xl text-[11px] font-bold tracking-wide text-zinc-100 uppercase">
+                                <svg class="w-4 h-4 text-orange-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                100% FREE SOFTWARE &amp; ASSETS
+                            </span>
+                            <span class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-3 py-2 rounded-xl text-[11px] font-bold tracking-wide text-zinc-100 uppercase">
+                                <svg class="w-4 h-4 text-orange-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                                CHANCE FOR A JOB
+                            </span>
+                            <span class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-3 py-2 rounded-xl text-[11px] font-bold tracking-wide text-zinc-100 uppercase">
+                                <svg class="w-4 h-4 text-orange-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                                REAL-WORLD EXERCISES
+                            </span>
+                            <span class="inline-flex items-center gap-2 bg-orange-500/15 border border-orange-500/60 px-3 py-2 rounded-xl text-[11px] font-extrabold tracking-wide text-orange-300 uppercase">
+                                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                                CLASS STARTS AT 10 SEATS (ALL COURSES)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Hero Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                           class="glow-orange glow-orange-hover inline-flex items-center gap-2.5 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all uppercase">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                            Join Free Telegram (@nikoediting)
+                        </a>
+                        <a href="#course-grid"
+                           class="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all">
+                            Explore Programs
+                            <svg class="w-4 h-4 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+                            </svg>
+                        </a>
+                        <a href="#bundles-section"
+                           class="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/50 text-emerald-300 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all">
+                            <span>Promo Bundles</span>
+                            <span class="text-[10px] font-mono-studio bg-emerald-500 text-zinc-950 font-extrabold px-1.5 py-0.5 rounded">SAVE UP TO 4.5K</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: 3 Proof Stat Cards + Universal Class Standard Bonus -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                        <!-- Stat 1: 4+ Years -->
+                        <div class="bg-[#0B0B0E] border border-zinc-800 hover:border-orange-500/40 transition-colors rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/12 border border-orange-500/35 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-white">
+                                    <span class="count-up" data-target="4">4</span><span class="text-orange-500">+</span> YEARS
+                                </div>
+                                <p class="text-xs text-zinc-400">Real Hands-On Content Creation Experience</p>
+                            </div>
+                        </div>
+
+                        <!-- Stat 2: 10+ Monetized YouTube Channels -->
+                        <div class="bg-[#0B0B0E] border border-zinc-800 hover:border-red-500/40 transition-colors rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/40 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-7 h-7" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                                    <rect width="28" height="20" rx="5" fill="#FF0000"/>
+                                    <polygon points="11.2,5.5 19.2,10 11.2,14.5" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-white">
+                                    <span class="count-up" data-target="10">10</span><span class="text-red-500">+</span> CHANNELS
+                                </div>
+                                <p class="text-xs text-zinc-400">Monetized YouTube Channels</p>
+                            </div>
+                        </div>
+
+                        <!-- Stat 3: Tens of Thousands of Dollars Generated (NO Specific Dollar Figure) -->
+                        <div class="bg-[#0B0B0E] border border-zinc-800 hover:border-emerald-500/40 transition-colors rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/12 border border-emerald-500/35 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                                    TENS OF THOUSANDS <span class="text-emerald-400">$$</span>
+                                </div>
+                                <p class="text-xs text-zinc-400">Tens of Thousands of Dollars Generated Online</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Universal Standard Class Bonus Strip -->
+                    <div class="rounded-2xl p-3.5 bg-gradient-to-r from-orange-500/20 via-orange-500/10 to-zinc-900 border border-orange-500/45 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-orange-500 text-zinc-950 flex items-center justify-center flex-shrink-0 font-extrabold text-xs">
+                            FREE
+                        </div>
+                        <div class="text-xs leading-relaxed">
+                            <strong class="text-white block uppercase tracking-wide">Standard Across All Classes:</strong>
+                            <span class="text-zinc-300">Get the <strong class="text-orange-400">2-in-1 Auto-Caption Subtitle Addon (1,800 ETB Value) FREE</strong> + Lifetime Mentorship, Support &amp; Chances to Work Together!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. CATEGORY FILTER BAR (5 TABS)
+             ===================================================== -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                <h2 class="font-display text-sm sm:text-base font-bold tracking-wider text-white uppercase">
+                    COURSES &amp; TOOLS
+                </h2>
+                <span class="text-[11px] font-mono-studio text-zinc-400 bg-zinc-900 border border-zinc-800 px-2.5 py-0.5 rounded-full">
+                    CLICK ANY CARD FOR FULL INTERACTIVE PREVIEW
+                </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter programs by category">
+                <button type="button" data-filter="all" class="filter-btn active text-xs font-bold px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-orange-500/50 transition-all">
+                    All Programs (8)
+                </button>
+                <button type="button" data-filter="plugin" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-orange-500/50 transition-all">
+                    Plugin / Tool
+                </button>
+                <button type="button" data-filter="editing" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-orange-500/50 transition-all">
+                    Video Editing
+                </button>
+                <button type="button" data-filter="3d-ai" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-orange-500/50 transition-all">
+                    3D &amp; AI
+                </button>
+                <button type="button" data-filter="creator" class="filter-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-orange-500/50 transition-all">
+                    Creation &amp; YouTube
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             5. 8-CARD INTERACTIVE COURSE & PLUGIN GRID
+             ===================================================== -->
+        <section id="course-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            <!-- CARD 1: 2-IN-1 AUTO-CAPTION PLUGIN (NO 10-SEAT LIMIT!) -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group border-orange-500/40" data-id="plugin" data-category="plugin">
+                <div>
+                    <!-- Badges -->
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-orange-500 text-zinc-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">50% OFF • HALF PRICE</span>
+                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">100% OFFLINE PC</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: Live Kinetic Captions -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio text-zinc-400">
+                            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>niko Ethio-ASR</span>
+                            <span class="text-blue-400">Pr + Ae</span>
+                        </div>
+                        <div class="text-center py-1">
+                            <span class="text-[10px] font-mono-studio text-zinc-500 block">AMHARIC + ENGLISH</span>
+                            <span class="anim-caption-pop inline-block font-display text-sm font-bold tracking-wider uppercase mt-0.5">
+                                AUTO SUBTITLES
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio bg-zinc-900/90 border border-zinc-800 rounded px-2 py-1">
+                            <span class="text-emerald-400">30 MIN FREE TRIAL</span>
+                            <span class="text-orange-400">LIFETIME UPDATES</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        2-IN-1 AUTO-CAPTION PLUGIN
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Premiere Pro + After Effects offline subtitle generator (Amharic &amp; English). 30-min free trial, one-time activation &amp; free updates forever.
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-zinc-500 line-through block">1,800 ETB</span>
+                        <span class="text-lg font-extrabold text-orange-500">950 <span class="text-xs text-white">ETB</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-orange-400 group-hover:text-orange-300">
+                        Try &amp; Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 2: CONTENT CREATION MASTERY -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="content" data-category="creator">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">FREE 2-IN-1 ADDON</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: Voice-Over Waveform & Script Flow -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio text-zinc-400">
+                            <span>VOICE &amp; SCRIPT LAB</span>
+                            <span class="text-orange-400 font-bold">5 VIDEOS</span>
+                        </div>
+                        <div class="flex items-end justify-center gap-1.5 h-12 px-2">
+                            <div class="eq-bar w-1.5 bg-orange-500/70 rounded-full h-7" style="animation-delay:0.0s"></div>
+                            <div class="eq-bar w-1.5 bg-orange-400 rounded-full h-11" style="animation-delay:0.15s"></div>
+                            <div class="eq-bar w-1.5 bg-orange-500 rounded-full h-9" style="animation-delay:0.3s"></div>
+                            <div class="eq-bar w-1.5 bg-amber-400 rounded-full h-12" style="animation-delay:0.1s"></div>
+                            <div class="eq-bar w-1.5 bg-orange-500 rounded-full h-8" style="animation-delay:0.4s"></div>
+                            <div class="eq-bar w-1.5 bg-orange-400 rounded-full h-11" style="animation-delay:0.2s"></div>
+                            <div class="eq-bar w-1.5 bg-orange-500/80 rounded-full h-6" style="animation-delay:0.35s"></div>
+                            <div class="eq-bar w-1.5 bg-amber-400 rounded-full h-10" style="animation-delay:0.05s"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>IDEA</span><span>→</span><span>RESEARCH</span><span>→</span><span>SCRIPT</span><span>→</span><span>VOICE</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        IDEA • RESEARCH • SCRIPT • STORY &amp; VOICE OVER
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Learn every step with examples, live mentorship, 2 production tests + 3 guided videos (5 engaging videos) + Free 1,800 ETB Addon.
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">3,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 3: PREMIERE PRO MASTERY -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="premiere" data-category="editing">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-[#00005B] text-[#9999FF] border border-[#9999FF]/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">50GB PACK + ADDONS</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: Premiere Pro Playhead Timeline -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio">
+                            <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#9999FF] font-bold">Pr</span>
+                            <span class="text-orange-400 font-bold">TOP 1% EDITOR</span>
+                        </div>
+                        <div class="relative space-y-1.5 py-1">
+                            <!-- Moving Playhead -->
+                            <div class="anim-playhead absolute top-0 bottom-0 w-0.5 bg-orange-500 z-10 shadow-[0_0_8px_#F97316]">
+                                <div class="w-2 h-2 bg-orange-500 -ml-[3px] rotate-45 -mt-1"></div>
+                            </div>
+                            <div class="flex gap-1">
+                                <div class="h-3 w-1/3 rounded bg-indigo-500/60 border border-indigo-400/50"></div>
+                                <div class="h-3 w-1/4 rounded bg-orange-500/60 border border-orange-400/60"></div>
+                                <div class="h-3 flex-1 rounded bg-indigo-500/50 border border-indigo-400/40"></div>
+                            </div>
+                            <div class="flex gap-1">
+                                <div class="h-2.5 w-1/2 rounded bg-emerald-500/45 border border-emerald-400/40"></div>
+                                <div class="h-2.5 flex-1 rounded bg-emerald-500/35 border border-emerald-400/40"></div>
+                            </div>
+                            <div class="h-2 w-5/6 rounded bg-sky-500/35 border border-sky-400/40"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio text-zinc-400">
+                            <span>SFX • TRANSITIONS • OVERLAYS</span>
+                            <span class="text-emerald-400">FREE ADDONS</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        VIDEO EDITING: PREMIERE PRO
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Basic to Advanced — better than 99% of editors. Pro recreations, real exercises, amazing free addons, 50GB pack &amp; Free 2-in-1 Addon.
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">5,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 4: AFTER EFFECTS MASTERY -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="aftereffects" data-category="editing">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-[#00005B] text-[#D896FF] border border-[#D896FF]/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">40GB + 150 VIDEOS</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: AE Graph & Viral Keyframes -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio">
+                            <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#D896FF] font-bold">Ae</span>
+                            <span class="text-orange-400 font-bold">TOP 10% VFX</span>
+                        </div>
+                        <div class="relative h-12 flex items-center justify-center">
+                            <svg class="w-full h-12" viewBox="0 0 200 48" fill="none" aria-hidden="true">
+                                <path d="M8 40 C 55 40, 62 8, 102 8 C 142 8, 148 38, 192 10" stroke="#D896FF" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 40 C 55 40, 62 8, 102 8 C 142 8, 148 38, 192 10" stroke="#F97316" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+                            </svg>
+                            <span class="anim-keyframe absolute left-[24%] top-[55%] w-2.5 h-2.5 bg-orange-500 shadow-[0_0_10px_#F97316]"></span>
+                            <span class="anim-keyframe absolute left-[50%] top-[14%] w-2.5 h-2.5 bg-[#D896FF] shadow-[0_0_10px_#D896FF]" style="animation-delay:0.6s"></span>
+                            <span class="anim-keyframe absolute left-[84%] top-[24%] w-2.5 h-2.5 bg-orange-400 shadow-[0_0_10px_#F97316]" style="animation-delay:1.2s"></span>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>FERN • HOOG • IMAN</span>
+                            <span class="text-[#D896FF]">GEOLAYERS + AI</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        VIDEO EDITING: AFTER EFFECTS
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Reach top 10% of editors. Reverse-engineer Fern, Cypher, Imperial, Hoog &amp; Iman Gadzhi + 40GB pack, 150 inspiration videos &amp; AI workflow.
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">6,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 5: BLENDER 3D VIDEO EDITING -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="blender" data-category="3d-ai">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">RTX GPU • 16GB+ RAM</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: 3D Cube + Blender SVG Logo -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio">
+                            <span class="inline-flex items-center gap-1.5 text-orange-400 font-bold">
+                                <!-- Blender Emblem Inline SVG -->
+                                <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                    <path d="M18.6 8.5L13.2 4.5C12.4 3.9 11.2 4.1 10.6 4.9C10 5.7 10.2 6.8 11 7.4L14.3 9.9H6.5C5.5 9.9 4.7 10.7 4.7 11.7C4.7 12.7 5.5 13.5 6.5 13.5H12.2L5.6 18.6C4.8 19.2 4.7 20.4 5.3 21.2C5.9 22 7.1 22.1 7.9 21.5L12.7 17.8C12.7 18.2 12.6 18.6 12.6 19C12.6 23.4 16.2 27 20.6 27C25 27 28.6 23.4 28.6 19C28.6 14.6 25 11 20.6 11C19.9 11 19.2 11.1 18.6 11.3V8.5Z" fill="#EA7600"/>
+                                    <circle cx="20.6" cy="19" r="4.6" fill="#09090B"/>
+                                    <circle cx="20.6" cy="19" r="2.7" fill="#265787"/>
+                                </svg>
+                                BLENDER 3D
+                            </span>
+                            <span class="text-zinc-400">40GB ASSETS</span>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div class="cube-scene">
+                                <div class="cube-3d">
+                                    <div class="cube-face face-front"></div>
+                                    <div class="cube-face face-back"></div>
+                                    <div class="cube-face face-right"></div>
+                                    <div class="cube-face face-left"></div>
+                                    <div class="cube-face face-top"></div>
+                                    <div class="cube-face face-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>ZACKD FILMS • FERN</span>
+                            <span class="text-orange-400">AI ANIM PLUGIN</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        3D VIDEO EDITING: BLENDER
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Character Creator, pose library, free AI animation plugin, Fern/Imperial/Hoog &amp; ZackD Films recreations + fast render tricks (40GB pack).
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">7,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 6: AI VIDEO EDITING (THE AFTER EFFECTS KILLER) -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="ai" data-category="3d-ai">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-purple-500/20 text-purple-300 border border-purple-500/45 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">AE KILLER • 150 SKILLS</span>
+                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">START FREE</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: AI Stick Figure + Hyperframes -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio">
+                            <span class="text-purple-300 font-bold">HYPERFRAMES AI</span>
+                            <span class="text-emerald-400">FREE GEMINI / AG</span>
+                        </div>
+                        <div class="flex items-center justify-around">
+                            <svg class="w-12 h-14" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+                                <circle cx="24" cy="11" r="6" stroke="#F97316" stroke-width="2.5"/>
+                                <line x1="24" y1="17" x2="24" y2="35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="24" y1="23" x2="13" y2="30" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                <line class="stick-arm" x1="24" y1="23" x2="36" y2="16" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="24" y1="35" x2="16" y2="49" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="24" y1="35" x2="32" y2="49" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <div class="space-y-1 text-[9px] font-mono-studio">
+                                <div class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-200">150 Skill Files</div>
+                                <div class="px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/40 text-orange-300">2 Free AI Apps</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>TRY FREE • $4 PRO POOL</span>
+                            <span class="text-orange-400">STARTS AT 10 SEATS</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        AI VIDEO EDITING (AE KILLER)
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        150 Hyperframes skill files, viral stick-figure animations &amp; 2 free AI editor apps. Start free with Gemini &amp; Antigravity (or $4/mo shared Pro).
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">5,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 7: ADVANCED SOUND DESIGN & TRANSITIONS -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="sound" data-category="editing">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-sky-500/15 text-sky-300 border border-sky-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">80GB+ TRANSITIONS</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: EQ Visualizer + Color Wheel -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio text-zinc-400">
+                            <span>SFX + COLOR GRADE</span>
+                            <span class="text-sky-400 font-bold">80GB+ VAULT</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 px-1">
+                            <div class="flex items-end gap-1 h-11 flex-1">
+                                <div class="eq-bar flex-1 bg-sky-400 rounded-t h-6" style="animation-delay:0.0s"></div>
+                                <div class="eq-bar flex-1 bg-orange-500 rounded-t h-10" style="animation-delay:0.15s"></div>
+                                <div class="eq-bar flex-1 bg-amber-400 rounded-t h-8" style="animation-delay:0.3s"></div>
+                                <div class="eq-bar flex-1 bg-orange-500 rounded-t h-11" style="animation-delay:0.08s"></div>
+                                <div class="eq-bar flex-1 bg-sky-400 rounded-t h-7" style="animation-delay:0.25s"></div>
+                                <div class="eq-bar flex-1 bg-orange-400 rounded-t h-9" style="animation-delay:0.4s"></div>
+                            </div>
+                            <div class="w-11 h-11 rounded-full border-2 border-zinc-700 flex items-center justify-center flex-shrink-0"
+                                 style="background: conic-gradient(#F97316, #FACC15, #22C55E, #38BDF8, #A855F7, #F97316);">
+                                <div class="w-5 h-5 rounded-full bg-[#09090B] border border-white/20"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>FREE MUSIC &amp; SFX SITES</span>
+                            <span class="text-emerald-400">REAL YT VIDEOS</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        ADVANCED SOUND DESIGN &amp; FINALIZING
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Free music channels &amp; SFX sites, manual + addon transitions in AE &amp; Pr, 80GB+ transitions + 20GB color/overlay pack on real YouTube videos.
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">3,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+
+            <!-- CARD 8: FULL YOUTUBE COURSE & MENTORSHIP -->
+            <article class="course-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-id="youtube" data-category="creator">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                        <span class="bg-red-500/20 text-red-400 border border-red-500/45 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">UNTIL MONETIZATION</span>
+                        <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">STARTS AT 10 SEATS</span>
+                    </div>
+
+                    <!-- Bespoke Animated Mini-Template: YouTube Growth & Monetization Curve -->
+                    <div class="h-32 rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3.5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[9px] font-mono-studio">
+                            <span class="inline-flex items-center gap-1 text-red-400 font-bold">
+                                <svg class="w-4 h-3" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                                    <rect width="28" height="20" rx="5" fill="#FF0000"/>
+                                    <polygon points="11.2,5.5 19.2,10 11.2,14.5" fill="#FFFFFF"/>
+                                </svg>
+                                YT MENTORSHIP
+                            </span>
+                            <span class="text-emerald-400 font-bold">$$ MONETIZED</span>
+                        </div>
+                        <div class="relative h-12">
+                            <svg class="w-full h-12" viewBox="0 0 200 48" fill="none" aria-hidden="true">
+                                <path class="yt-curve" d="M6 42 Q 60 38, 102 24 T 192 6" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="192" cy="6" r="4" fill="#22C55E"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center justify-between text-[8px] font-mono-studio text-zinc-400">
+                            <span>FACELESS • CRIME • FERN</span>
+                            <span class="text-orange-400">AI AUTOMATION</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                        FULL YOUTUBE COURSE &amp; MENTORSHIP
+                    </h3>
+                    <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                        Start a real channel &amp; grow until monetization. Reaction, Crime, Fern, Faceless, Shorts, AI automation &amp; lifetime guidance (4 yrs / 10+ channels).
+                    </p>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-emerald-400 font-semibold block">Promo Package</span>
+                        <span class="text-lg font-extrabold text-orange-500">4,500 <span class="text-xs text-white">BIRR</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                        View Full Details
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </span>
+                </div>
+            </article>
+        </section>
+
+        <!-- =====================================================
+             6. PROMOTIONAL COURSE BUNDLES (ALL WITH MENTORSHIP)
+             ===================================================== -->
+        <section id="bundles-section" class="pt-4 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span>
+                    <h2 class="font-display text-sm sm:text-base font-bold tracking-wider text-white uppercase">
+                        PROMOTIONAL COURSE BUNDLES
+                    </h2>
+                    <span class="text-[10px] font-mono-studio font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full uppercase">
+                        ALL WITH LIFETIME MENTORSHIP
+                    </span>
+                </div>
+                <p class="text-xs text-zinc-400">
+                    Combine courses &amp; save up to <span class="text-orange-400 font-bold">4,500 BIRR</span> • Free 2-in-1 Addon &amp; Lifetime Mentorship included in every bundle
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- BUNDLE 1: STORYTELLING, VOICE OVER, SCRIPT & ADVANCED SOUND DESIGN (6,000 NOT 7,000) -->
+                <article class="course-card bundle-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-bundle="voice-sound">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                            <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">SAVE 1,000 BIRR</span>
+                            <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">+ MENTORSHIP</span>
+                        </div>
+                        <div class="rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3 space-y-1.5">
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <span>Storytelling, Voice Over &amp; Script</span>
+                            </div>
+                            <div class="text-[10px] font-mono-studio text-orange-400 pl-3.5">+</div>
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                                <span>Advanced Sound Design &amp; Finalizing</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                            STORYTELLING, VOICE OVER &amp; SOUND BUNDLE
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                            5 portfolio videos, 80GB+ transitions &amp; SFX vault, Free 2-in-1 Subtitle Addon &amp; Lifetime Mentorship.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-zinc-500 line-through block">7,000 BIRR</span>
+                            <span class="text-lg font-extrabold text-orange-500">6,000 <span class="text-xs text-white">BIRR</span></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                            Bundle Info
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- BUNDLE 2: PREMIERE PRO + AFTER EFFECTS (10,000 NOT 12,000) -->
+                <article class="course-card bundle-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-bundle="pr-ae">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                            <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">SAVE 2,000 BIRR</span>
+                            <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">+ MENTORSHIP</span>
+                        </div>
+                        <div class="rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3 space-y-1.5">
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#9999FF] text-[9px] font-mono-studio">Pr</span>
+                                <span>Premiere Pro Mastery</span>
+                            </div>
+                            <div class="text-[10px] font-mono-studio text-orange-400 pl-3.5">+</div>
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#D896FF] text-[9px] font-mono-studio">Ae</span>
+                                <span>After Effects Mastery</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                            PREMIERE PRO + AFTER EFFECTS
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                            Top 1% Pr + Top 10% Ae, Fern/Hoog/Iman recreations, 90GB assets, 150 inspiration videos &amp; Lifetime Mentorship.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-zinc-500 line-through block">12,000 BIRR</span>
+                            <span class="text-lg font-extrabold text-orange-500">10,000 <span class="text-xs text-white">BIRR</span></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                            Bundle Info
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- BUNDLE 3: PREMIERE PRO + AI EDITING (9,000 NOT 11,000) -->
+                <article class="course-card bundle-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group" data-bundle="pr-ai">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                            <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">SAVE 2,000 BIRR</span>
+                            <span class="bg-orange-500/15 text-orange-300 border border-orange-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">+ MENTORSHIP</span>
+                        </div>
+                        <div class="rounded-xl bg-[#09090B] border border-zinc-800/90 p-3 mb-3 space-y-1.5">
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#9999FF] text-[9px] font-mono-studio">Pr</span>
+                                <span>Premiere Pro Mastery</span>
+                            </div>
+                            <div class="text-[10px] font-mono-studio text-orange-400 pl-3.5">+</div>
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-zinc-200">
+                                <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-mono-studio">AI</span>
+                                <span>AI Video Editing</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                            PREMIERE PRO + AI EDITING
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                            Top 1% Premiere + 150 Hyperframes skill files, Free AI Editor Apps, Stick Figure AI &amp; Lifetime Mentorship.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-zinc-500 line-through block">11,000 BIRR</span>
+                            <span class="text-lg font-extrabold text-orange-500">9,000 <span class="text-xs text-white">BIRR</span></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-zinc-200 group-hover:text-orange-400">
+                            Bundle Info
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- BUNDLE 4: PREMIERE PRO + AFTER EFFECTS + AI EDITING (13,000 NOT 17,500) -->
+                <article class="course-card bundle-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group border-orange-500/60 shadow-[0_0_26px_rgba(249,115,22,0.16)]" data-bundle="pr-ae-ai">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                            <span class="bg-orange-500 text-zinc-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">BEST VALUE • SAVE 4,500</span>
+                            <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">+ MENTORSHIP</span>
+                        </div>
+                        <div class="rounded-xl bg-[#09090B] border border-orange-500/35 p-3 mb-3 space-y-1">
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-white">
+                                <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#9999FF] text-[9px] font-mono-studio">Pr</span>
+                                <span>Premiere Pro Mastery</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-white">
+                                <span class="px-1.5 py-0.5 rounded bg-[#00005B] text-[#D896FF] text-[9px] font-mono-studio">Ae</span>
+                                <span>After Effects Mastery</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[11px] font-bold text-white">
+                                <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-mono-studio">AI</span>
+                                <span>AI Video Editing</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xs font-bold text-white tracking-wide leading-snug group-hover:text-orange-400 transition-colors">
+                            PR + AE + AI ULTIMATE PACK
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 mt-1.5 leading-relaxed">
+                            All 3 flagship editing systems + 90GB assets, 150 inspiration videos, 150 Hyperframes skills, Free Addon &amp; Lifetime Mentorship.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-zinc-500 line-through block">17,500 BIRR</span>
+                            <span class="text-lg font-extrabold text-orange-500">13,000 <span class="text-xs text-white">BIRR</span></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-orange-400 group-hover:text-orange-300">
+                            Bundle Info
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             7. CREDIBILITY & REAL EXPERIENCE BANNER
+             ===================================================== -->
+        <section class="rounded-2xl bg-gradient-to-r from-zinc-900 via-[#141418] to-zinc-900 border border-zinc-800 p-6 sm:p-8 text-center space-y-3">
+            <span class="inline-block text-[10px] font-mono-studio font-bold tracking-widest uppercase text-orange-400 bg-orange-500/10 border border-orange-500/30 px-3 py-1 rounded-full">
+                NO THEORY — 100% PRODUCTION TESTED
+            </span>
+            <p class="font-display text-xs sm:text-sm md:text-base font-bold text-white max-w-4xl mx-auto leading-relaxed uppercase">
+                ALL LESSONS ARE TRIED AND TESTED AND YOU LEARN FROM REAL EXPERIENCED CONTENT CREATORS, EDITORS, ANIMATORS, VOICE OVER ARTISTS &amp; THUMBNAIL DESIGNERS.
+            </p>
+            <p class="text-xs text-zinc-400">
+                Ready to start? Join <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:underline font-bold">https://t.me/nikoediting</a> — payment &amp; seat confirmation steps are handled directly inside Telegram. Watch free tutorials on <a href="https://www.youtube.com/@niko_editingschool" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:underline font-bold">YouTube (@niko_editingschool)</a>.
+            </p>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         8. SCROLLING STUDIO TICKER & FOOTER
+         ========================================================= -->
+    <div class="border-y border-zinc-800/80 bg-[#0B0B0E] py-3 overflow-hidden">
+        <div class="ticker-track text-[11px] font-mono-studio font-bold tracking-widest uppercase text-zinc-400">
+            <div class="flex items-center gap-8 pr-8">
+                <span class="text-orange-500">★ NIKO EDITING SCHOOL</span>
+                <span>PREMIERE PRO MASTERY</span>
+                <span class="text-zinc-600">•</span>
+                <span>AFTER EFFECTS VFX &amp; GEOLAYERS</span>
+                <span class="text-zinc-600">•</span>
+                <span>BLENDER 3D ANIMATIONS</span>
+                <span class="text-zinc-600">•</span>
+                <span>150 HYPERFRAMES AI SKILLS</span>
+                <span class="text-zinc-600">•</span>
+                <span>2-IN-1 OFFLINE SUBTITLE PLUGIN</span>
+                <span class="text-zinc-600">•</span>
+                <span>80GB+ FREE TRANSITIONS VAULT</span>
+                <span class="text-zinc-600">•</span>
+                <span>LIFETIME MENTORSHIP &amp; JOB CHANCES</span>
+            </div>
+            <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+                <span class="text-orange-500">★ NIKO EDITING SCHOOL</span>
+                <span>PREMIERE PRO MASTERY</span>
+                <span class="text-zinc-600">•</span>
+                <span>AFTER EFFECTS VFX &amp; GEOLAYERS</span>
+                <span class="text-zinc-600">•</span>
+                <span>BLENDER 3D ANIMATIONS</span>
+                <span class="text-zinc-600">•</span>
+                <span>150 HYPERFRAMES AI SKILLS</span>
+                <span class="text-zinc-600">•</span>
+                <span>2-IN-1 OFFLINE SUBTITLE PLUGIN</span>
+                <span class="text-zinc-600">•</span>
+                <span>80GB+ FREE TRANSITIONS VAULT</span>
+                <span class="text-zinc-600">•</span>
+                <span>LIFETIME MENTORSHIP &amp; JOB CHANCES</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#09090B] py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <p>© 2026 <strong class="text-zinc-300">Niko Editing School</strong>. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="https://www.youtube.com/@niko_editingschool" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-red-400 font-mono-studio font-bold transition-colors">
+                    <svg class="w-4 h-3" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+                        <rect width="28" height="20" rx="5" fill="#FF0000"/>
+                        <polygon points="11.2,5.5 19.2,10 11.2,14.5" fill="#FFFFFF"/>
+                    </svg>
+                    <span>@niko_editingschool</span>
+                </a>
+                <span class="text-zinc-700">•</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 font-mono-studio font-bold transition-colors">
+                    t.me/nikoediting
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         INTERACTIVE MODALS (1–8 PROGRAMS + MODAL 9 PROMOTIONAL BUNDLES)
+         ========================================================================= -->
+
+    <!-- =========================================================
+         MODAL 1: 2-IN-1 AUTO-CAPTION PLUGIN (NO 10-SEAT LIMIT!)
+         ========================================================= -->
+    <div id="modal-plugin" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7 shadow-[0_0_50px_rgba(249,115,22,0.2)]">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-orange-500 text-zinc-950 px-2.5 py-0.5 rounded-full">50% OFF • HALF PRICE PROMO</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">100% OFFLINE ON YOUR PC</span>
+                        <span class="text-[10px] font-bold uppercase text-blue-300 bg-blue-500/15 border border-blue-500/40 px-2.5 py-0.5 rounded-full">PREMIERE PRO + AFTER EFFECTS</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">2-IN-1 SUBTITLE GENERATOR (HALF PRICE)</h2>
+                    <div class="flex flex-wrap items-baseline gap-2.5 mt-1.5">
+                        <span class="text-2xl font-extrabold text-orange-500">950 ETB</span>
+                        <span class="text-sm text-zinc-500 line-through">1,800 ETB</span>
+                        <span class="text-xs text-emerald-400 font-semibold">Includes 30-Minute Free Trial (Amharic or English)</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+                <!-- Interactive Live Replica of the niko Premiere Pro / AE Panel -->
+                <div class="lg:col-span-7 rounded-2xl bg-[#1E1E1E] border border-zinc-700/80 p-4 space-y-3 shadow-inner">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                        <span class="font-bold text-white text-sm tracking-wide">niko</span>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-400 hover:underline font-mono-studio">t.me/nikoediting</a>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <label for="sim-lang" class="block text-zinc-400 mb-1">Language:</label>
+                            <select id="sim-lang" class="w-full bg-[#262626] border border-zinc-600 text-white rounded-md px-3 py-2 focus:outline-none focus:border-blue-500">
+                                <option value="Amharic">Amharic (Ethio-ASR)</option>
+                                <option value="English">English (Offline AI)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sim-mode" class="block text-zinc-400 mb-1">Transcription Mode:</label>
+                            <select id="sim-mode" class="w-full bg-[#262626] border border-zinc-600 text-white rounded-md px-3 py-2 focus:outline-none focus:border-blue-500">
+                                <option>In / Out (PP) / Work Area (AE)</option>
+                                <option>Full Timeline Sequence</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sim-style" class="block text-zinc-400 mb-1">Caption Style:</label>
+                            <select id="sim-style" class="w-full bg-[#262626] border border-zinc-600 text-white rounded-md px-3 py-2 focus:outline-none focus:border-blue-500">
+                                <option>Standard (3 Words at Once)</option>
+                                <option>Viral Pop (1 Word Highlight)</option>
+                                <option>Documentary Clean Bottom</option>
+                            </select>
+                        </div>
+                        <button type="button" id="sim-run-btn" class="w-full bg-[#1A6BFF] hover:bg-[#1558D6] text-white font-bold py-2.5 rounded-md transition-colors shadow-md">
+                            Auto-Caption (Amharic)
+                        </button>
+                        <div id="sim-console" class="bg-[#141414] border border-zinc-700/70 rounded-md p-3 font-mono-studio text-[11px] text-zinc-300 space-y-1 min-h-[104px]">
+                            <div>Initializing niko...</div>
+                            <div>&gt; Checking niko AI engine status...</div>
+                            <div>&gt; Starting local offline AI engine...</div>
+                            <div class="text-emerald-400">&gt; niko AI engine ready! (Click button above to test)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Step Activation Guide & Lifetime Support -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-3">
+                        <h3 class="font-display text-xs font-bold text-white uppercase">4 Easy Steps to Activate</h3>
+                        <ol class="space-y-2.5 text-xs">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/60 text-orange-400 font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">1</span>
+                                <div><strong class="text-white block">Join Telegram &amp; Try Free</strong><span class="text-zinc-400">Join @nikoediting, download the addon, and try 30 minutes of free Amharic or English offline captioning.</span></div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/60 text-orange-400 font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">2</span>
+                                <div><strong class="text-white block">Like It? Contact Support</strong><span class="text-zinc-400">Once you test it on your PC and love the speed, message support right inside Telegram.</span></div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/60 text-orange-400 font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">3</span>
+                                <div><strong class="text-white block">950 Birr &amp; Machine ID</strong><span class="text-zinc-400">950 Birr &amp; press "Activate Addon", then send your Machine ID to receive your unique activation code.</span></div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/60 text-emerald-400 font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">4</span>
+                                <div><strong class="text-emerald-400 block">Activated Forever!</strong><span class="text-zinc-400">Enjoy your offline 2-in-1 Premiere Pro + After Effects addon forever.</span></div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-emerald-500/10 border border-emerald-500/40 rounded-xl p-3 text-xs text-emerald-300 font-bold">
+                        LIFETIME SUPPORT: Buy this once and get free updates forever — runs 100% offline with zero monthly fees!
+                    </div>
+
+                    <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                       class="glow-orange glow-orange-hover w-full inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl uppercase">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Join Telegram &amp; Download Free Trial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: CONTENT CREATION MASTERY
+         ========================================================= -->
+    <div id="modal-content" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-emerald-500 text-zinc-950 px-2.5 py-0.5 rounded-full">FREE 1,800 ETB SUBTITLE ADDON INCLUDED</span>
+                        <span class="text-[10px] font-bold uppercase text-orange-300 bg-orange-500/15 border border-orange-500/40 px-2.5 py-0.5 rounded-full">5 ENGAGING PORTFOLIO VIDEOS</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">CONTENT CREATION MASTERY</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">3,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Recorded Courses + Live Sessions + Lifetime Mentorship</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Interactive 5-Step Workflow Switcher -->
+            <div class="mt-5 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="content-flow">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="text-[11px] font-mono-studio font-bold text-orange-400 uppercase">Click Each Step to Preview What You'll Learn (With Examples):</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="cf-1">1. Idea</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="cf-2">2. Research</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="cf-3">3. Script Writing</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="cf-4">4. Storytelling</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="cf-5">5. Voice Over</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3.5 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <div data-tab-panel="cf-1"><strong class="text-orange-400">Step 1 — Viral Idea Generation:</strong> Learn how to spot high-CTR topics, analyze trending outliers, and validate video angles before spending a minute editing.</div>
+                    <div data-tab-panel="cf-2" class="hidden"><strong class="text-orange-400">Step 2 — Deep Topic Research:</strong> Build structured research docs fast, uncover curiosity gaps, and gather real facts and visual hooks with live creator examples.</div>
+                    <div data-tab-panel="cf-3" class="hidden"><strong class="text-orange-400">Step 3 — High-Retention Script Writing:</strong> Master 15-second hooks, open loops, rhythm, and pacing that keep viewers watching past the 70% mark.</div>
+                    <div data-tab-panel="cf-4" class="hidden"><strong class="text-orange-400">Step 4 — Visual Storytelling:</strong> Turn dry paragraphs into gripping narratives using tension, payoff arcs, and visual cue scripting for editors.</div>
+                    <div data-tab-panel="cf-5" class="hidden"><strong class="text-orange-400">Step 5 — Studio Voice Over Delivery:</strong> Nail pacing, vocal energy, mic technique, and clean audio processing even on a basic setup.</div>
+                </div>
+            </div>
+
+            <!-- 5 Engaging Videos Roadmap + Career Paths -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase">Your 5 Engaging Videos Roadmap</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">01.</span><span>Complete step-by-step courses + live mentorship sessions with real examples.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">02.</span><span>Enroll on <strong class="text-white">at least 2 full production videos</strong> (actual real-world test).</span></li>
+                        <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">03.</span><span>Get personally guided on <strong class="text-white">your own 3 videos</strong> from idea to finish.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span class="text-emerald-300 font-bold">Total = 5 Engaging Portfolio Videos ready to launch or pitch clients!</span></li>
+                    </ul>
+                </div>
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase">Career &amp; Income Paths Unlocked</h3>
+                    <p class="text-xs text-zinc-400">Launch your own YouTube channel OR get hired remotely by top creators as a:</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs font-bold">YouTube Researcher</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs font-bold">Script Writer</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs font-bold">Storyteller</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs font-bold">Voice Over Artist</span>
+                    </div>
+                    <p class="text-xs text-emerald-400 font-semibold pt-1">+ Lifetime Support, Guidance &amp; Chances to Work Together</p>
+                </div>
+            </div>
+
+            <!-- Universal 10-Seat Notice & Telegram CTA -->
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your spot and receive payment details.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Includes Free 2-in-1 Subtitle Addon (1,800 ETB Value).</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: PREMIERE PRO MASTERY
+         ========================================================= -->
+    <div id="modal-premiere" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-[#00005B] text-[#9999FF] border border-[#9999FF]/50 px-2.5 py-0.5 rounded-full">BETTER THAN 99% OF EDITORS</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">FREE ADDONS + 50GB PACK</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">PREMIERE PRO MASTERY (BASIC TO ADVANCED)</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">5,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Includes Free 2-in-1 Subtitle Addon + Amazing Free Addons + 50GB Pack</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Interactive Editing Styles & Recreations Switcher -->
+            <div class="mt-5 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="pr-styles">
+                <span class="text-[11px] font-mono-studio font-bold text-[#9999FF] uppercase block">Interactive Style &amp; Recreation Timeline Preview:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="pr-1">Retention YouTube</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="pr-2">Documentary Pacing</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="pr-3">Viral Shorts / Reels</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="pr-4">Pro Recreations</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-zinc-200">
+                    <div data-tab-panel="pr-1"><strong class="text-orange-400">Retention YouTube Workflow:</strong> J-cuts, L-cuts, zoom keyframing, B-roll layering, sound riser timing, and fast proxy workflows designed for high viewer retention.</div>
+                    <div data-tab-panel="pr-2" class="hidden"><strong class="text-orange-400">Cinematic Documentary Pacing:</strong> Mood-driven cuts, textured film overlays, atmospheric sound beds, and seamless chapter transitions using our 50GB pack.</div>
+                    <div data-tab-panel="pr-3" class="hidden"><strong class="text-orange-400">Short-Form Viral Editing:</strong> Fast pattern interrupts, offline Amharic/English kinetic captions with the free 2-in-1 addon, and punchy motion presets.</div>
+                    <div data-tab-panel="pr-4" class="hidden"><strong class="text-orange-400">Real Creator Recreations:</strong> Step-by-step exercises breaking down and rebuilding real viral timelines from scratch so you can match any client's editing style.</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs text-zinc-300">
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-2">
+                    <h3 class="font-display text-xs font-bold text-white uppercase">What You Master</h3>
+                    <ul class="space-y-1.5">
+                        <li>✓ Complete Basic to Advanced Premiere Pro mastery (Top 1% skill level)</li>
+                        <li>✓ Learn every single step with hands-on real exercises</li>
+                        <li>✓ Learn different editing styles + real pro video recreations</li>
+                        <li>✓ Free amazing Premiere Pro addons + 50GB SFX, Transitions &amp; Overlays</li>
+                    </ul>
+                </div>
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-2">
+                    <h3 class="font-display text-xs font-bold text-white uppercase">Your Career Outcomes</h3>
+                    <ul class="space-y-1.5">
+                        <li>✓ Become a high-output Content Creator for your own channels</li>
+                        <li>✓ Become a sought-after pro Video Editor for international &amp; local clients</li>
+                        <li>✓ Free 2-in-1 Subtitle Addon (1,800 ETB Value) included</li>
+                        <li class="text-emerald-400 font-semibold">✓ Lifetime Mentorship, Support &amp; Chances to Work Together</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts When 10 Seats Are Reached:</strong> Join @nikoediting on Telegram to lock in your promotional seat.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Want Pr + Ae or Pr + AI? Check the Promo Bundles below to save up to 4,500 BIRR!</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 4: AFTER EFFECTS MASTERY (WITH flight_3.jpg FERN BG)
+         ========================================================= -->
+    <div id="modal-aftereffects" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-[#00005B] text-[#D896FF] border border-[#D896FF]/50 px-2.5 py-0.5 rounded-full">REACH TOP 10% OF EDITORS</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">150 INSPIRATION VIDEOS + 40GB PACK</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">AFTER EFFECTS MASTERY (BASIC TO ADVANCED)</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">6,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Free 2-in-1 Addon + Plugins + GEOlayers + AI Integration + Live &amp; Video Sessions</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Interactive Viral Style Reverse-Engineering & Recreation Lab -->
+            <div class="mt-5 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="ae-lab">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono-studio font-bold text-[#D896FF] uppercase">Viral Style Reverse-Engineering &amp; Recreation Lab</span>
+                    <span id="ae-comp-name" class="text-[10px] font-mono-studio text-orange-400 bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded">COMP: FERN_FLIGHT_RECREATION_4K • 24 FPS</span>
+                </div>
+
+                <!-- Creator Style Tabs -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-fern" data-comp="COMP: FERN_FLIGHT_RECREATION_4K • 24 FPS">Fern</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-cypher" data-comp="COMP: CYPHER_KINETIC_FLOW • 30 FPS">Cypher</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-imperial" data-comp="COMP: IMPERIAL_GEO_MAP • 24 FPS">Imperial</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-hoog" data-comp="COMP: HOOG_3D_EXPLAINER • 24 FPS">Hoog</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-iman" data-comp="COMP: IMAN_GADZHI_DOCU_VFX • 24 FPS">Iman Gadzhi</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ae-custom" data-comp="COMP: YOUR_CREATOR_CHOICE • 4K">+ Any Creator</button>
+                </div>
+
+                <!-- FERN VIEWPORT WITH flight_3.jpg AS FULL BACKGROUND -->
+                <div data-tab-panel="ae-fern" class="relative rounded-xl overflow-hidden border border-orange-500/40 min-h-[210px] sm:min-h-[240px] flex flex-col justify-between p-4 bg-gradient-to-br from-red-950 via-zinc-950 to-black">
+                    <img src="flight_3.jpg" alt="Fern Flight Recreation Scene" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/60"></div>
+
+                    <!-- Corner HUD Registration Marks -->
+                    <div class="relative z-10 flex items-center justify-between text-[10px] font-mono-studio text-zinc-200">
+                        <span class="bg-black/70 border border-orange-500/50 px-2 py-0.5 rounded text-orange-400 font-bold">● ACTIVE VIEWPORT: FERN FLIGHT RECREATION</span>
+                        <span class="bg-black/70 border border-zinc-700 px-2 py-0.5 rounded">100% • FULL RES</span>
+                    </div>
+
+                    <div class="relative z-10 space-y-2.5 mt-12">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[10px] font-mono-studio font-bold bg-black/75 border border-orange-500/50 text-orange-300 px-2 py-0.5 rounded">3D Camera Projection</span>
+                            <span class="text-[10px] font-mono-studio font-bold bg-black/75 border border-red-500/50 text-red-300 px-2 py-0.5 rounded">Dark Night Rim Lighting</span>
+                            <span class="text-[10px] font-mono-studio font-bold bg-black/75 border border-purple-500/50 text-purple-300 px-2 py-0.5 rounded">GEOlayers &amp; Map Zooms</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-100 bg-black/70 border border-white/10 rounded-lg p-2.5 backdrop-blur-sm">
+                            <strong class="text-orange-400">Fern Style Breakdown:</strong> Reverse-engineer dramatic low-poly 3D staging, red-lit thriller atmosphere, 3D camera moves, and seamless GEOlayers transitions step-by-step.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Other Creator Style Panels -->
+                <div data-tab-panel="ae-cypher" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200">
+                    <strong class="text-orange-400 block mb-1">Cypher Kinetic &amp; Speed-Graph Style:</strong> Master buttery speed-graph curves, snappy camera whips, glowing UI callouts, and razor-sharp kinetic typography systems.
+                </div>
+                <div data-tab-panel="ae-imperial" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200">
+                    <strong class="text-orange-400 block mb-1">Imperial GEOlayers &amp; Investigative Documentary:</strong> Build 3D map flyovers, animated borders, paper-cutout news callouts, and dossier animations using included plugins &amp; GEOlayers.
+                </div>
+                <div data-tab-panel="ae-hoog" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200">
+                    <strong class="text-orange-400 block mb-1">Hoog Clean 3D Explainer Style:</strong> Blend crisp 3D camera movement, minimalist motion infographics, and high-retention visual storytelling.
+                </div>
+                <div data-tab-panel="ae-iman" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200">
+                    <strong class="text-orange-400 block mb-1">Iman Gadzhi Documentary &amp; Luxury VFX:</strong> Master glossy UI animations, film burns, texture overlays, clean motion graphics, and cinematic pacing.
+                </div>
+                <div data-tab-panel="ae-custom" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-xs sm:text-sm text-zinc-200">
+                    <strong class="text-orange-400 block mb-1">Reverse-Engineer ANY Creator of Your Choice:</strong> Learn the universal breakdown framework so you can dissect any viral edit on YouTube and recreate it from scratch.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs text-zinc-300">
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase mb-2">Included Assets &amp; Tech</h3>
+                    <div>✓ 40GB Plugins, GEOlayers, Transitions &amp; Overlays Pack</div>
+                    <div>✓ <strong class="text-white">150 Free Inspiration Videos</strong> for visualizing edits</div>
+                    <div>✓ AI Integration inside After Effects workflows</div>
+                    <div>✓ Free 2-in-1 Subtitle Addon (1,800 ETB Value)</div>
+                </div>
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase mb-2">Mentorship &amp; Opportunity</h3>
+                    <div>✓ Learn from top editors in <strong class="text-white">Live + Recorded Video Sessions</strong></div>
+                    <div>✓ Every step taught with real examples &amp; recreations</div>
+                    <div>✓ Become a creator yourself OR edit for big channels</div>
+                    <div class="text-emerald-400 font-semibold">✓ Lifetime Mentorship &amp; Chance to Work with Channels</div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your spot.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Save 2,000–4,500 BIRR by bundling with Premiere Pro &amp; AI Editing!</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 5: BLENDER 3D VIDEO EDITING
+         ========================================================= -->
+    <div id="modal-blender" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <path d="M18.6 8.5L13.2 4.5C12.4 3.9 11.2 4.1 10.6 4.9C10 5.7 10.2 6.8 11 7.4L14.3 9.9H6.5C5.5 9.9 4.7 10.7 4.7 11.7C4.7 12.7 5.5 13.5 6.5 13.5H12.2L5.6 18.6C4.8 19.2 4.7 20.4 5.3 21.2C5.9 22 7.1 22.1 7.9 21.5L12.7 17.8C12.7 18.2 12.6 18.6 12.6 19C12.6 23.4 16.2 27 20.6 27C25 27 28.6 23.4 28.6 19C28.6 14.6 25 11 20.6 11C19.9 11 19.2 11.1 18.6 11.3V8.5Z" fill="#EA7600"/>
+                            <circle cx="20.6" cy="19" r="4.6" fill="#141417"/>
+                            <circle cx="20.6" cy="19" r="2.7" fill="#265787"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                            <span class="text-[10px] font-extrabold uppercase bg-orange-500 text-zinc-950 px-2.5 py-0.5 rounded-full">BASIC TO INTERMEDIATE 3D</span>
+                            <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">40GB FREE PLUGINS &amp; ASSETS</span>
+                        </div>
+                        <h2 class="font-display text-lg sm:text-2xl font-bold text-white">BLENDER 3D VIDEO EDITING</h2>
+                        <div class="flex items-baseline gap-2.5 mt-1">
+                            <span class="text-2xl font-extrabold text-orange-500">7,500 BIRR</span>
+                            <span class="text-xs text-zinc-400">Highest-Class 3D YouTube Animations + Free 2-in-1 Addon</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Hardware Requirement Box -->
+            <div class="mt-4 rounded-xl p-3.5 bg-amber-500/15 border border-amber-500/50 flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <div class="text-xs sm:text-sm text-amber-100">
+                    <strong class="text-amber-300 uppercase font-mono-studio text-[11px] mr-1">PC REQUIREMENT:</strong>
+                    This class requires a good PC — <strong class="text-white">at least an RTX GPU, 16GB RAM or more, and an SSD</strong> for smooth 3D viewport playback and fast rendering.
+                </div>
+            </div>
+
+            <!-- Interactive 4-Tab 3D Production Switcher -->
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="blender-tabs">
+                <span class="text-[11px] font-mono-studio font-bold text-orange-400 uppercase block">Explore the 3D Production Modules:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="bl-1">Character Creator &amp; Poses</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="bl-2">AI Animation Plugin</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="bl-3">ZackD Films &amp; Big Channels</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="bl-4">Fast Render Visual Tricks</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <div data-tab-panel="bl-1"><strong class="text-orange-400">Basic Character with Character Creator, Poses Library &amp; Basic Animation:</strong> Build rigged 3D characters quickly, save and reuse pose libraries, and animate expressive character shots without years of manual sculpting.</div>
+                    <div data-tab-panel="bl-2" class="hidden"><strong class="text-orange-400">AI Workflow with Free Plugin to Animate with AI:</strong> Speed up motion capture and character animation using a free AI workflow plugin integrated straight into Blender.</div>
+                    <div data-tab-panel="bl-3" class="hidden"><strong class="text-orange-400">Recreate Big Channels &amp; ZackD Films Style Videos:</strong> Step-by-step recreations of viral 3D explainers (ZackD Films, Fern, Imperial, Hoog) with camera staging, lighting, and storytelling cuts.</div>
+                    <div data-tab-panel="bl-4" class="hidden"><strong class="text-orange-400">Better Visuals with Fast Render Times:</strong> Pro lighting, shading, denoising, and render optimization tricks so your scenes look cinematic without waiting hours per frame.</div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 space-y-1.5">
+                <strong class="text-white uppercase font-display block mb-1">Take Your Career to the Highest Class:</strong>
+                <div>✓ Elevate your own YouTube content with high-quality 3D animations OR become an editor of the highest class</div>
+                <div>✓ Includes 40GB Free Plugins &amp; 3D Assets + Free 2-in-1 Subtitle Addon (1,800 ETB Value)</div>
+                <div class="text-emerald-400 font-semibold">✓ Lifetime Mentorship, Support &amp; Chances to Work Together</div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your spot.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex justify-end">
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 6: AI VIDEO EDITING (START FREE + $4 PRO POOL)
+         ========================================================= -->
+    <div id="modal-ai" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-purple-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-purple-500 text-white px-2.5 py-0.5 rounded-full">THE AFTER EFFECTS KILLER</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">150 HYPERFRAMES SKILL FILES</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">AI VIDEO EDITING MASTERY</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">5,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Recorded Tutorials + Live Sessions + 2 Free Advanced AI Editor Apps + Lifetime Mentorship</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- START FREE WITH GEMINI & ANTIGRAVITY + $4 SHARED PLAN BOX -->
+            <div class="mt-4 rounded-xl p-4 bg-purple-500/15 border border-purple-500/50 flex items-start gap-3">
+                <svg class="w-5 h-5 text-purple-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+                </svg>
+                <div class="text-xs sm:text-sm text-purple-100 leading-relaxed space-y-1">
+                    <p class="font-bold">
+                        <span class="text-emerald-400 uppercase font-mono-studio text-[11px] mr-1">START FREE:</span>
+                        You can try and build right away with <strong class="text-white underline decoration-purple-400/70">Free Gemini &amp; Antigravity</strong> — no upfront paid AI plan required!
+                    </p>
+                    <p class="text-xs text-purple-200/90">
+                        Paid AI plans (Gemini Pro or Claude Pro) are only for better/heavier usage — we also gather students into a <strong class="text-orange-400">Gemini Pro Family Plan</strong> with shared monthly payment (<strong class="text-emerald-400">only $4 per student</strong>).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive AI Editing Suite Tabs -->
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="ai-tabs">
+                <span class="text-[11px] font-mono-studio font-bold text-purple-300 uppercase block">Interactive AI Suite Included With Enrollment:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ai-1">150 Hyperframes Skills</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ai-2">Free AI Recreation App</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="ai-3">Viral Stick Figure AI Studio</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <div data-tab-panel="ai-1"><strong class="text-orange-400">150 Hyperframes Editing Style Skill Files:</strong> Pick any of 150 pre-engineered motion &amp; editing skill files and apply them instantly for studio-grade, After Effects-level visuals in a fraction of the time.</div>
+                    <div data-tab-panel="ai-2" class="hidden"><strong class="text-orange-400">Free Advanced AI Editor App (Any Style Recreation):</strong> Get our dedicated free AI editor app engineered to recreate complex viral motion styles cleanly on your PC.</div>
+                    <div data-tab-panel="ai-3" class="hidden"><strong class="text-orange-400">Viral Stick Figure Animations (Shorts &amp; Long-Form):</strong> Includes the free stick-figure animation skill with full example videos PLUS our free advanced AI editor app specifically built for stick-figure Shorts &amp; long-form YouTube videos.</div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 space-y-1.5">
+                <div>✓ Recorded step-by-step tutorials + live sessions with real examples</div>
+                <div>✓ Free 2-in-1 Auto-Caption Subtitle Addon (1,800 ETB Value) included</div>
+                <div class="text-emerald-400 font-semibold">✓ Lifetime Mentorship, Support &amp; Chances to Work Together</div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your spot.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Bundle with Premiere Pro (9,000 BIRR) or Pr + Ae (13,000 BIRR) to save big!</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 7: ADVANCED SOUND DESIGN, TRANSITIONS & FINALIZING
+         ========================================================= -->
+    <div id="modal-sound" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-sky-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-sky-500 text-zinc-950 px-2.5 py-0.5 rounded-full">80GB+ FREE TRANSITIONS WITH ADDONS</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">+ 20GB COLOR &amp; AUDIO PACK</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">ADVANCED SOUND DESIGN &amp; FINALIZING</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">3,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Real-Life Examples + Work on Videos Posted on YouTube</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Interactive 3-Tab Finishing Lab -->
+            <div class="mt-5 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="sound-tabs">
+                <span class="text-[11px] font-mono-studio font-bold text-sky-400 uppercase block">Explore the Audio, Transitions &amp; Finishing Vault:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="sd-1">Free Music &amp; SFX Sites</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="sd-2">80GB+ AE &amp; Pr Transitions</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="sd-3">Color, Overlays &amp; Real YT Exports</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <div data-tab-panel="sd-1"><strong class="text-orange-400">Copyright-Free Music Channels &amp; SFX Sites:</strong> Get our curated list of free-to-use music channels and SFX sites, plus learn exactly how to layer risers, hits, foley, and ambience for cinematic polish.</div>
+                    <div data-tab-panel="sd-2" class="hidden"><strong class="text-orange-400">Video Transitions in After Effects &amp; Premiere Pro:</strong> Master both manual transitions and addon workflows — plus download <strong class="text-white">80GB+ of transitions with addons completely free</strong>.</div>
+                    <div data-tab-panel="sd-3" class="hidden"><strong class="text-orange-400">Unique Overlays, Backgrounds &amp; Color Grading:</strong> Polish every frame with unique overlays, backgrounds, and color grading (20GB full assets) while working on <strong class="text-white">real videos that will actually be posted on YouTube</strong>.</div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 space-y-1.5">
+                <div>✓ Free 2-in-1 Auto-Caption Subtitle Addon (1,800 ETB Value) included</div>
+                <div class="text-emerald-400 font-semibold">✓ Lifetime Mentorship, Support &amp; Chances to Work Together</div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your spot.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Bundle with Storytelling &amp; Voice Over for only 6,000 BIRR (Save 1,000 BIRR)!</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 8: FULL YOUTUBE COURSE & LIFETIME MENTORSHIP
+         ========================================================= -->
+    <div id="modal-youtube" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-red-500/50 rounded-2xl p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span class="text-[10px] font-extrabold uppercase bg-red-600 text-white px-2.5 py-0.5 rounded-full">CHANNEL CREATION UNTIL MONETIZATION</span>
+                        <span class="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">4+ YRS • 10+ MONETIZED CHANNELS</span>
+                    </div>
+                    <h2 class="font-display text-lg sm:text-2xl font-bold text-white">FULL YOUTUBE COURSE &amp; MENTORSHIP</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span class="text-2xl font-extrabold text-orange-500">4,500 BIRR</span>
+                        <span class="text-xs text-zinc-400">Lifetime Mentorship, Guidance &amp; AI Automation Strategies</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Interactive Video Formats Explorer -->
+            <div class="mt-5 bg-[#09090B] border border-zinc-800 rounded-2xl p-4 space-y-3" data-tab-group="yt-tabs">
+                <span class="text-[11px] font-mono-studio font-bold text-red-400 uppercase block">Learn How to Make &amp; Reverse-Engineer Any Viral YouTube Format:</span>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="studio-tab active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="yt-1">Reaction &amp; Commentary</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="yt-2">Crime Stories &amp; Fern-Level</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="yt-3">Faceless &amp; Shorts</button>
+                    <button type="button" class="studio-tab text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300" data-tab-target="yt-4">Monetization &amp; AI Automation</button>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <div data-tab-panel="yt-1"><strong class="text-orange-400">Reaction &amp; High-Personality Formats:</strong> Structure transformative commentary, avoid copyright issues, and craft clickable titles &amp; thumbnails that trigger browse traffic.</div>
+                    <div data-tab-panel="yt-2" class="hidden"><strong class="text-orange-400">Crime Stories &amp; Fern-Level Documentaries:</strong> Learn how to reverse-engineer high-RPM documentary niches and build binge-worthy storytelling channels from scratch.</div>
+                    <div data-tab-panel="yt-3" class="hidden"><strong class="text-orange-400">Faceless Channels &amp; Viral Shorts:</strong> Launch scalable channels without showing your face, using repeatable scripts, voice-overs, and high-retention Shorts funnels.</div>
+                    <div data-tab-panel="yt-4" class="hidden"><strong class="text-orange-400">Monetization, Higher Earnings &amp; AI Automation:</strong> Master the full monetization process, strategies to earn more per 1,000 views, and smart <strong class="text-white">YouTube automation workflows with AI</strong>.</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs text-zinc-300">
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase mb-1">Real-Life Channel Project</h3>
+                    <div>✓ Start your own channel &amp; learn on a real project until monetization</div>
+                    <div>✓ Learn the true ins &amp; outs of YouTube from a real creator (4+ years, 10+ monetized channels)</div>
+                    <div>✓ Reverse-engineer any viral style you want</div>
+                </div>
+                <div class="bg-[#09090B] border border-zinc-800 rounded-xl p-4 space-y-1.5">
+                    <h3 class="font-display text-xs font-bold text-white uppercase mb-1">Lifetime Perks Included</h3>
+                    <div>✓ Lifetime Mentorship &amp; Direct Guidance</div>
+                    <div>✓ Free 2-in-1 Auto-Caption Subtitle Addon (1,800 ETB Value)</div>
+                    <div class="text-emerald-400 font-semibold">✓ Chances to Work Together on Real Channels</div>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <p class="text-xs text-zinc-200"><strong class="text-orange-400 uppercase">Class Starts at 10 Seats:</strong> Join @nikoediting on Telegram to reserve your mentorship seat.</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400">Payment instructions are shared directly inside Telegram.</span>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase">
+                    Join Telegram to Enroll
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 9: PROMOTIONAL BUNDLE DETAILS
+         ========================================================= -->
+    <div id="modal-bundle" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+        <div class="modal-panel custom-scroll relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[#141417] border border-orange-500/50 rounded-2xl p-5 sm:p-7 shadow-[0_0_50px_rgba(249,115,22,0.22)]">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span id="bundle-modal-save" class="text-[10px] font-extrabold uppercase bg-emerald-500 text-zinc-950 px-2.5 py-0.5 rounded-full">SAVE 2,000 BIRR</span>
+                        <span class="text-[10px] font-bold uppercase text-orange-300 bg-orange-500/15 border border-orange-500/40 px-2.5 py-0.5 rounded-full">ALL WITH LIFETIME MENTORSHIP</span>
+                    </div>
+                    <h2 id="bundle-modal-title" class="font-display text-lg sm:text-2xl font-bold text-white">Promotional Course Bundle</h2>
+                    <div class="flex items-baseline gap-2.5 mt-1.5">
+                        <span id="bundle-modal-price" class="text-2xl font-extrabold text-orange-500">10,000 BIRR</span>
+                        <span id="bundle-modal-old" class="text-sm text-zinc-500 line-through">12,000 BIRR</span>
+                        <span class="text-xs text-emerald-400 font-semibold">Launch Promo Package</span>
+                    </div>
+                </div>
+                <button type="button" data-close-modal class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800" aria-label="Close">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-4 bg-[#09090B] border border-zinc-800 rounded-xl p-4">
+                <h3 class="font-display text-xs font-bold text-white uppercase mb-3">What's Included in This Bundle</h3>
+                <ul id="bundle-modal-list" class="space-y-2.5 text-xs sm:text-sm text-zinc-200"></ul>
+            </div>
+
+            <div class="mt-4 rounded-xl p-3.5 bg-gradient-to-r from-orange-500/20 to-zinc-900 border border-orange-500/50 text-xs sm:text-sm font-bold text-white">
+                Standard Bonuses Included: Free 2-in-1 Subtitle Addon (1,800 ETB Value) • Lifetime Mentorship &amp; Guidance • Chances to Work Together
+            </div>
+
+            <div class="mt-4 bg-orange-500/15 border border-orange-500/60 rounded-xl p-3.5 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse flex-shrink-0"></span>
+                <div>
+                    <strong class="text-xs font-extrabold text-orange-400 uppercase block">Class Starts at 10 Seats</strong>
+                    <p class="text-xs text-zinc-200">Join @nikoediting on Telegram and message Admin with this bundle name to lock in the promotional price.</p>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-zinc-400">Payment instructions are shared directly inside Telegram.</div>
+                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer"
+                   class="glow-orange glow-orange-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl uppercase whitespace-nowrap">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    Join Telegram to Claim Bundle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: 100% SELF-CONTAINED, NULL-SAFE INTERACTIVITY
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // =====================================================
+                // 1. LIVE DECREASING 50-DAY DEAL TIMECODE COUNTDOWN
+                // =====================================================
+                const cdDaysEl = document.getElementById('cd-days');
+                const cdHoursEl = document.getElementById('cd-hours');
+                const cdMinsEl = document.getElementById('cd-mins');
+                const cdSecsEl = document.getElementById('cd-secs');
+                const ribbonTimerEl = document.getElementById('ribbon-timer-text');
+                const PROMO_DAYS = 50;
+                const STORAGE_KEY = 'niko_editing_promo_end_ts_50d';
+                // Optional: replace null with a fixed launch deadline ISO string when deploying live
+                // e.g. const FIXED_PROMO_END = '2027-01-29T23:59:59+03:00';
+                const FIXED_PROMO_END = null;
+
+                let promoEndTs = null;
+                if (FIXED_PROMO_END) {
+                    const parsedFixed = new Date(FIXED_PROMO_END).getTime();
+                    promoEndTs = !isNaN(parsedFixed) ? parsedFixed : Date.now() + PROMO_DAYS * 86400000;
+                } else {
+                    try {
+                        const savedTs = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+                        if (!isNaN(savedTs) && savedTs > Date.now()) {
+                            promoEndTs = savedTs;
+                        } else {
+                            promoEndTs = Date.now() + PROMO_DAYS * 24 * 60 * 60 * 1000;
+                            localStorage.setItem(STORAGE_KEY, String(promoEndTs));
+                        }
+                    } catch (storageErr) {
+                        // Safe fallback when localStorage is restricted in preview iframes
+                        promoEndTs = Date.now() + PROMO_DAYS * 24 * 60 * 60 * 1000;
+                    }
+                }
+
+                function updatePromoCountdown() {
+                    if (!promoEndTs) return;
+                    const totalSeconds = Math.max(0, Math.floor((promoEndTs - Date.now()) / 1000));
+                    const days = Math.floor(totalSeconds / 86400);
+                    const hours = Math.floor((totalSeconds % 86400) / 3600);
+                    const mins = Math.floor((totalSeconds % 3600) / 60);
+                    const secs = totalSeconds % 60;
+
+                    const dStr = String(days).padStart(2, '0');
+                    const hStr = String(hours).padStart(2, '0');
+                    const mStr = String(mins).padStart(2, '0');
+                    const sStr = String(secs).padStart(2, '0');
+
+                    if (cdDaysEl) cdDaysEl.textContent = dStr;
+                    if (cdHoursEl) cdHoursEl.textContent = hStr;
+                    if (cdMinsEl) cdMinsEl.textContent = mStr;
+                    if (cdSecsEl) cdSecsEl.textContent = sStr;
+
+                    if (ribbonTimerEl) {
+                        ribbonTimerEl.textContent = totalSeconds > 0
+                            ? `${dStr}D : ${hStr}H : ${mStr}M : ${sStr}S LEFT`
+                            : 'PROMO ENDED';
+                    }
+                }
+
+                updatePromoCountdown();
+                setInterval(updatePromoCountdown, 1000);
+
+                // =====================================================
+                // 2. SMOOTH COUNT-UP ANIMATION FOR NUMERIC PROOF STATS
+                // =====================================================
+                const countEls = document.querySelectorAll('.count-up');
+                countEls.forEach((el) => {
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    if (isNaN(target) || target <= 0) return;
+                    const duration = 900;
+                    const startTime = performance.now();
+
+                    function step(now) {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = String(Math.max(1, Math.round(eased * target)));
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            el.textContent = String(target);
+                        }
+                    }
+                    requestAnimationFrame(step);
+                });
+
+                // =====================================================
+                // 3. MOUSE-TRACKING SPOTLIGHT ON ALL COURSE & BUNDLE CARDS
+                // =====================================================
+                const allCards = document.querySelectorAll('.course-card');
+                allCards.forEach((card) => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                    });
+                });
+
+                // =====================================================
+                // 4. 5-TAB CATEGORY FILTERING FOR MAIN COURSE GRID
+                // =====================================================
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                const courseGridCards = document.querySelectorAll('#course-grid .course-card');
+
+                filterButtons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const selected = btn.getAttribute('data-filter');
+                        filterButtons.forEach((b) => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        courseGridCards.forEach((card) => {
+                            const cat = card.getAttribute('data-category');
+                            if (selected === 'all' || cat === selected) {
+                                card.classList.remove('hidden');
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                    });
+                });
+
+                // =====================================================
+                // 5. MODAL OPEN / CLOSE SYSTEM (PROGRAMS + BUNDLES)
+                // =====================================================
+                let activeModal = null;
+
+                function openModal(modalEl) {
+                    if (!modalEl) return;
+                    if (activeModal && activeModal !== modalEl) {
+                        closeModal(activeModal);
+                    }
+                    modalEl.classList.add('is-open');
+                    modalEl.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                    activeModal = modalEl;
+                }
+
+                function closeModal(modalEl) {
+                    if (!modalEl) return;
+                    modalEl.classList.remove('is-open');
+                    modalEl.setAttribute('aria-hidden', 'true');
+                    if (activeModal === modalEl) {
+                        activeModal = null;
+                        document.body.style.overflow = '';
+                    }
+                }
+
+                // Open Individual Program Modals (Cards 1-8)
+                document.querySelectorAll('#course-grid .course-card[data-id]').forEach((card) => {
+                    card.addEventListener('click', () => {
+                        const id = card.getAttribute('data-id');
+                        const targetModal = document.getElementById(`modal-${id}`);
+                        openModal(targetModal);
+                    });
+                });
+
+                // Bundle Details Data & Modal Population
+                const BUNDLES = {
+                    'voice-sound': {
+                        title: 'STORYTELLING, VOICE OVER, SCRIPT & ADVANCED SOUND DESIGN',
+                        price: '6,000 BIRR',
+                        oldPrice: '7,000 BIRR',
+                        save: 'SAVE 1,000 BIRR',
+                        items: [
+                            'Full Content Creation Course (Storytelling, Voice Over, Script Writing, Research & Idea)',
+                            '5 Engaging Portfolio Videos (2+ Real Production Tests + 3 Guided Personal Videos)',
+                            'Full Advanced Sound Design, Color Grading & Video Finalizing Course',
+                            '80GB+ Free Transitions with Addons + 20GB Color & Audio Pack + Free Music/SFX Sites',
+                            'Work on Real Videos Posted on YouTube + Lifetime Mentorship & Job Chances'
+                        ]
+                    },
+                    'pr-ae': {
+                        title: 'PREMIERE PRO + AFTER EFFECTS BUNDLE',
+                        price: '10,000 BIRR',
+                        oldPrice: '12,000 BIRR',
+                        save: 'SAVE 2,000 BIRR',
+                        items: [
+                            'Premiere Pro Mastery (Basic to Advanced — Top 1% Editor Skill Level + 50GB Pack + Free Addons)',
+                            'After Effects Mastery (Basic to Advanced — Top 10% VFX + 40GB Plugins & GEOlayers Pack)',
+                            'Reverse-Engineer & Recreate Fern, Cypher, Imperial, Hoog, Iman Gadzhi & Custom Creators',
+                            '150 Free Inspiration Videos + AI Integration in After Effects + Live & Video Sessions',
+                            'Lifetime Mentorship, Support & Chances to Work Together on Real Channels'
+                        ]
+                    },
+                    'pr-ai': {
+                        title: 'PREMIERE PRO + AI VIDEO EDITING BUNDLE',
+                        price: '9,000 BIRR',
+                        oldPrice: '11,000 BIRR',
+                        save: 'SAVE 2,000 BIRR',
+                        items: [
+                            'Premiere Pro Mastery (Basic to Advanced — Better Than 99% of Editors + 50GB Pack)',
+                            'AI Video Editing Mastery (The After Effects Killer) — 150 Hyperframes Skill Files',
+                            '2 Free Advanced AI Editor Apps (Any Style Recreation + Viral Stick Figure Animations)',
+                            'Start Free with Gemini & Antigravity + Optional $4/Student Shared Gemini Pro Family Plan',
+                            'Recorded Tutorials + Live Sessions + Lifetime Mentorship & Job Chances'
+                        ]
+                    },
+                    'pr-ae-ai': {
+                        title: 'PREMIERE PRO + AFTER EFFECTS + AI ULTIMATE PACK',
+                        price: '13,000 BIRR',
+                        oldPrice: '17,500 BIRR',
+                        save: 'BEST VALUE • SAVE 4,500 BIRR',
+                        items: [
+                            'All 3 Flagship Systems: Premiere Pro + After Effects + AI Video Editing (AE Killer)',
+                            '90GB+ Combined Assets, Plugins, GEOlayers, Transitions, SFX & Overlays Packs',
+                            '150 Inspiration Videos + 150 Hyperframes Skill Files + 2 Free Advanced AI Editor Apps',
+                            'Start Free with Gemini & Antigravity + Optional $4/Student Shared Gemini Pro Family Plan',
+                            'Free 2-in-1 Subtitle Addon + Lifetime Mentorship & Chances to Work with Channels'
+                        ]
+                    }
+                };
+
+                const bundleModal = document.getElementById('modal-bundle');
+                const bundleTitleEl = document.getElementById('bundle-modal-title');
+                const bundlePriceEl = document.getElementById('bundle-modal-price');
+                const bundleOldEl = document.getElementById('bundle-modal-old');
+                const bundleSaveEl = document.getElementById('bundle-modal-save');
+                const bundleListEl = document.getElementById('bundle-modal-list');
+
+                document.querySelectorAll('.bundle-card[data-bundle]').forEach((card) => {
+                    card.addEventListener('click', () => {
+                        const key = card.getAttribute('data-bundle');
+                        const data = BUNDLES[key];
+                        if (!data || !bundleModal) return;
+
+                        if (bundleTitleEl) bundleTitleEl.textContent = data.title;
+                        if (bundlePriceEl) bundlePriceEl.textContent = data.price;
+                        if (bundleOldEl) bundleOldEl.textContent = data.oldPrice;
+                        if (bundleSaveEl) bundleSaveEl.textContent = data.save;
+                        if (bundleListEl) {
+                            bundleListEl.innerHTML = data.items
+                                .map((item) => `<li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>${item}</span></li>`)
+                                .join('');
+                        }
+                        openModal(bundleModal);
+                    });
+                });
+
+                // Close Button & Backdrop Click Listeners
+                document.querySelectorAll('.modal-backdrop').forEach((modal) => {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            closeModal(modal);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const modal = btn.closest('.modal-backdrop');
+                        closeModal(modal);
+                    });
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && activeModal) {
+                        closeModal(activeModal);
+                    }
+                });
+
+                // =====================================================
+                // 6. INTERACTIVE MODAL STUDIO TABS (ALL TAB GROUPS)
+                // =====================================================
+                document.querySelectorAll('[data-tab-group]').forEach((group) => {
+                    const tabs = group.querySelectorAll('.studio-tab[data-tab-target]');
+                    const panels = group.querySelectorAll('[data-tab-panel]');
+                    const aeCompNameEl = document.getElementById('ae-comp-name');
+
+                    tabs.forEach((tab) => {
+                        tab.addEventListener('click', () => {
+                            const targetId = tab.getAttribute('data-tab-target');
+                            const compLabel = tab.getAttribute('data-comp');
+
+                            tabs.forEach((t) => t.classList.remove('active'));
+                            tab.classList.add('active');
+
+                            panels.forEach((panel) => {
+                                if (panel.getAttribute('data-tab-panel') === targetId) {
+                                    panel.classList.remove('hidden');
+                                } else {
+                                    panel.classList.add('hidden');
+                                }
+                            });
+
+                            if (compLabel && aeCompNameEl) {
+                                aeCompNameEl.textContent = compLabel;
+                            }
+                        });
+                    });
+                });
+
+                // =====================================================
+                // 7. INTERACTIVE "niko" OFFLINE AI PLUGIN SIMULATOR
+                // =====================================================
+                const simLangEl = document.getElementById('sim-lang');
+                const simModeEl = document.getElementById('sim-mode');
+                const simStyleEl = document.getElementById('sim-style');
+                const simRunBtn = document.getElementById('sim-run-btn');
+                const simConsole = document.getElementById('sim-console');
+                let simRunning = false;
+
+                if (simLangEl && simRunBtn) {
+                    simLangEl.addEventListener('change', () => {
+                        if (!simRunning) {
+                            simRunBtn.textContent = `Auto-Caption (${simLangEl.value})`;
+                        }
+                    });
+                }
+
+                if (simRunBtn && simConsole) {
+                    simRunBtn.addEventListener('click', () => {
+                        if (simRunning) return;
+                        simRunning = true;
+
+                        const lang = simLangEl ? simLangEl.value : 'Amharic';
+                        const mode = simModeEl ? simModeEl.value : 'In / Out (PP) / Work Area (AE)';
+                        const style = simStyleEl ? simStyleEl.value : 'Standard (3 Words at Once)';
+                        const sampleCaption = lang === 'Amharic'
+                            ? '00:00:01:04 → "እንኳን ወደ ኒኮ ኤዲቲንግ ስኩል በደህና መጡ!"'
+                            : '00:00:01:04 → "Welcome to Niko Editing School!"';
+
+                        simRunBtn.disabled = true;
+                        simRunBtn.textContent = `Running Offline ${lang} AI...`;
+                        simConsole.innerHTML = `<div class="text-zinc-400">&gt; Mode: ${mode} | Style: ${style}</div>`;
+
+                        const steps = [
+                            { delay: 350, html: '<div>&gt; Extracting sequence audio locally (0 MB internet used)...</div>' },
+                            { delay: 900, html: `<div class="text-blue-400">&gt; Running local ${lang === 'Amharic' ? 'Ethio-ASR' : 'Offline English'} AI model on PC...</div>` },
+                            { delay: 1550, html: `<div class="text-orange-400 font-bold">&gt; ${sampleCaption}</div>` },
+                            { delay: 2100, html: '<div class="text-emerald-400 font-bold">&gt; Done! Synced caption track added to timeline (Free Trial: 30m ready).</div>' }
+                        ];
+
+                        steps.forEach((stepItem, idx) => {
+                            setTimeout(() => {
+                                simConsole.insertAdjacentHTML('beforeend', stepItem.html);
+                                simConsole.scrollTop = simConsole.scrollHeight;
+                                if (idx === steps.length - 1) {
+                                    simRunning = false;
+                                    simRunBtn.disabled = false;
+                                    simRunBtn.textContent = `Auto-Caption (${lang})`;
+                                }
+                            }, stepItem.delay);
+                        });
+                    });
+                }
+            } catch (err) {
+                console.error('Niko Editing School UI initialization error:', err);
+            }
+        });
+    </script>
+</body>
+</html>
