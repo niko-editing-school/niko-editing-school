@@ -191,11 +191,15 @@
         }
 
         /* =========================================================
-           STAGE 1: MOLTEN GLOW HERO (300svh, #070908)
+           HERO (100svh, #070908 — NO SCROLL-TO-SCRUB)
            ========================================================= */
         .stage-hero {
-            height: 300svh;
+            position: relative;
+            min-height: 100svh;
             background-color: var(--ink);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         .hero-canvas {
@@ -204,11 +208,15 @@
             width: 100%;
             height: 100%;
             mix-blend-mode: screen;
-            opacity: calc(.55 + var(--p) * .45);
+            opacity: .85;
             pointer-events: none;
         }
 
         .hero-pin {
+            position: relative;
+            flex: 1;
+            min-height: 100svh;
+            height: auto;
             justify-content: space-between;
         }
 
@@ -231,9 +239,6 @@
             position: relative;
             z-index: 2;
             margin: auto 0;
-            transform: translateY(calc(var(--p) * -52px));
-            opacity: calc(1 - var(--p) * 1.15);
-            will-change: transform, opacity;
         }
 
         .wordmark {
@@ -261,9 +266,33 @@
             max-width: 44ch;
         }
 
-        .hero-scroll-cue {
-            color: var(--mist);
-            text-align: right;
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .9rem;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            border: 1px solid var(--rule);
+            color: var(--bone);
+            padding: 1.05rem 1.5rem;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 500;
+            font-size: clamp(.8rem, 1vw, .95rem);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            transition: border-color .25s var(--ease-out), background-color .25s var(--ease-out), color .25s var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--bone);
+            background-color: var(--bone);
+            color: var(--ink);
         }
 
         @media (max-width: 760px) {
@@ -518,44 +547,16 @@
         }
 
         /* =========================================================
-           STAGE 4: SCALING MOLTEN FORM (300svh, #0d1110)
+           CLOSING CTA BAND
            ========================================================= */
-        .stage-gather {
-            height: 300svh;
+        .closing-band {
             background-color: var(--pin-a);
             border-top: 1px solid var(--rule-soft);
-        }
-
-        .gather-pin {
-            justify-content: flex-end;
-            align-items: stretch;
-        }
-
-        .gather-canvas-wrap {
-            position: absolute;
-            inset: 0;
+            padding: clamp(3.5rem, 7vh, 5.5rem) var(--gutter);
             display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            mix-blend-mode: screen;
-            transform: scale(calc(.72 + var(--p) * .50));
-            will-change: transform;
-        }
-
-        .gather-canvas {
-            width: 100%;
-            height: 100%;
-        }
-
-        .gather-content {
-            position: relative;
-            z-index: 2;
-            border-top: 1px solid var(--rule);
-            padding-top: clamp(1.25rem, 3vh, 2rem);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: end;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
             gap: 2rem;
         }
 
@@ -590,13 +591,6 @@
         .btn-ember:hover {
             background-color: var(--bone);
             transform: translateY(-2px);
-        }
-
-        @media (max-width: 760px) {
-            .gather-content {
-                grid-template-columns: 1fr;
-                align-items: start;
-            }
         }
 
         /* =========================================================
@@ -673,9 +667,7 @@
         .prog-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1px;
-            background-color: var(--rule-soft);
-            border: 1px solid var(--rule-soft);
+            gap: 1.25rem;
         }
 
         .prog-grid-bundles {
@@ -696,26 +688,85 @@
         }
 
         .prog-card {
-            background-color: var(--ink);
+            background-color: var(--pin-a);
+            border: 1px solid rgba(233, 237, 230, .24);
             display: flex;
             flex-direction: column;
-            transition: background-color .32s var(--ease-out);
+            transition: border-color .28s var(--ease-out), background-color .28s var(--ease-out), transform .28s var(--ease-out);
         }
 
-        .prog-card:hover,
+        .prog-card:hover {
+            border-color: rgba(233, 237, 230, .55);
+            background-color: var(--pin-b);
+            transform: translateY(-2px);
+        }
+
         .prog-card.is-open {
-            background-color: var(--pin-a);
+            border-color: var(--ember);
+            background-color: var(--pin-b);
         }
 
         .prog-trigger {
             width: 100%;
             text-align: left;
-            padding: 1.35rem;
+            padding: 1.35rem 1.35rem 1rem;
             display: flex;
             flex-direction: column;
-            gap: 1.1rem;
+            gap: 1rem;
             flex: 1;
             cursor: pointer;
+        }
+
+        .prog-foot {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: .75rem;
+            border-top: 1px solid var(--rule);
+            padding: .95rem 1.35rem;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .prog-foot-actions {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+        }
+
+        .prog-details-btn {
+            border: 1px solid var(--rule);
+            color: var(--bone-2);
+            padding: .45rem .75rem;
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            transition: border-color .25s var(--ease-out), color .25s var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .prog-details-btn:hover,
+        .prog-card.is-open .prog-details-btn {
+            border-color: var(--bone);
+            color: var(--bone);
+        }
+
+        .prog-enroll-btn {
+            border: 1px solid var(--ember);
+            color: var(--ember);
+            padding: .45rem .8rem;
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: background-color .25s var(--ease-out), color .25s var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .prog-enroll-btn:hover {
+            background-color: var(--ember);
+            color: var(--ink);
         }
 
         .prog-top {
@@ -812,17 +863,6 @@
             font-size: .9rem;
             line-height: 1.5;
             flex: 1;
-        }
-
-        .prog-foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1rem;
-            border-top: 1px solid var(--rule-soft);
-            padding-top: .9rem;
-            margin-top: auto;
-            width: 100%;
         }
 
         .prog-price {
@@ -1309,7 +1349,10 @@
                     <p class="hero-lede" data-split>
                         Post-production, 3D motion, and AI editing forged through real production tests, free asset vaults, and lifetime Telegram mentorship.
                     </p>
-                    <span class="hero-scroll-cue furniture" data-rev data-idx="7">Scroll to scrub ↓</span>
+                    <div class="hero-actions" data-rev data-idx="7">
+                        <a href="#programs" class="btn-outline">Browse Courses ↓</a>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="btn-ember">Enroll on Telegram →</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1409,26 +1452,18 @@
     </section>
 
     <!-- =========================================================
-         STAGE 4: SCALING MOLTEN FORM (300svh)
+         CLOSING CTA BAND
          ========================================================= -->
-    <section id="gather" class="stage stage-gather" data-stage="gather">
-        <div class="stage-pin gather-pin">
-            <div class="gather-canvas-wrap" aria-hidden="true">
-                <canvas id="gather-canvas" class="gather-canvas"></canvas>
-            </div>
-
-            <div class="gather-content">
-                <div>
-                    <p class="gather-kicker furniture" data-rev data-idx="28">Lifetime Telegram Mentorship · @nikoediting</p>
-                    <h2 class="gather-headline display" data-split>
-                        Build the portfolio that gets you hired.
-                    </h2>
-                </div>
-                <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="btn-ember" data-rev data-idx="29">
-                    Enroll on Telegram →
-                </a>
-            </div>
+    <section class="closing-band">
+        <div>
+            <p class="gather-kicker furniture" data-rev data-idx="28">Lifetime Telegram Mentorship · @nikoediting</p>
+            <h2 class="gather-headline display" data-split>
+                Build the portfolio that gets you hired.
+            </h2>
         </div>
+        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="btn-ember" data-rev data-idx="29">
+            Enroll on Telegram →
+        </a>
     </section>
 
     <!-- =========================================================
@@ -1496,11 +1531,14 @@
                     </div>
                     <h3 class="prog-name">2-in-1 Auto-Caption Plugin</h3>
                     <p class="prog-desc">Offline Amharic &amp; English subtitle generator for Premiere Pro &amp; After Effects.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price"><span class="prog-old">1,800</span>950 ETB</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price"><span class="prog-old">1,800</span>950 ETB</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1543,11 +1581,14 @@
                     </div>
                     <h3 class="prog-name">Content Creation Mastery</h3>
                     <p class="prog-desc">Idea, research, scriptwriting, storytelling &amp; voice-over with 5 portfolio videos.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">3,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">3,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1586,11 +1627,14 @@
                     </div>
                     <h3 class="prog-name">Premiere Pro Mastery</h3>
                     <p class="prog-desc">Basic to advanced timeline pacing, retention editing, 50GB pack &amp; free addons.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">5,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">5,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1629,11 +1673,14 @@
                     </div>
                     <h3 class="prog-name">After Effects Mastery</h3>
                     <p class="prog-desc">Motion design, VFX, 40GB plugins &amp; GEOlayers, reverse-engineer top creators.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">6,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">6,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1669,11 +1716,14 @@
                     </div>
                     <h3 class="prog-name">Blender 3D Video Editing</h3>
                     <p class="prog-desc">3D scene building, camera rigging, and documentary visuals for editors.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">7,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">7,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1711,11 +1761,14 @@
                     </div>
                     <h3 class="prog-name">AI Video Editing Mastery</h3>
                     <p class="prog-desc">150 Hyperframes skill files, viral stick-figure animations &amp; 2 free AI editor apps.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">5,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">5,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1754,11 +1807,14 @@
                     </div>
                     <h3 class="prog-name">Advanced Sound Design</h3>
                     <p class="prog-desc">Foley, mix, color grading &amp; finalizing with 80GB+ transitions &amp; 20GB audio pack.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">3,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">3,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1795,11 +1851,14 @@
                     </div>
                     <h3 class="prog-name">Full YouTube &amp; Mentorship</h3>
                     <p class="prog-desc">Channel strategy, packaging, retention systems &amp; real-life channel project.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price">4,500 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price">4,500 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1840,11 +1899,14 @@
                     </div>
                     <h3 class="prog-name">Storytelling + Sound Design</h3>
                     <p class="prog-desc">Content Creation Mastery + Advanced Sound &amp; Color Finalizing with 100GB+ assets.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price"><span class="prog-old">7,000</span>6,000 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price"><span class="prog-old">7,000</span>6,000 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1884,11 +1946,14 @@
                     </div>
                     <h3 class="prog-name">Premiere + After Effects</h3>
                     <p class="prog-desc">Both flagship Adobe tracks + 90GB combined packs + 150 inspiration videos.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price"><span class="prog-old">12,000</span>10,000 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price"><span class="prog-old">12,000</span>10,000 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1930,11 +1995,14 @@
                     </div>
                     <h3 class="prog-name">Premiere + AI Editing</h3>
                     <p class="prog-desc">Premiere Pro Mastery + AI Video Editing with 150 Hyperframes &amp; 2 AI apps.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price"><span class="prog-old">11,000</span>9,000 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price"><span class="prog-old">11,000</span>9,000 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -1976,11 +2044,14 @@
                     </div>
                     <h3 class="prog-name">Pr + Ae + AI Ultimate Pack</h3>
                     <p class="prog-desc">All 3 flagship systems + 90GB+ assets + free 2-in-1 subtitle addon.</p>
-                    <div class="prog-foot">
-                        <span class="prog-price"><span class="prog-old">17,500</span>13,000 BIRR</span>
-                        <span class="prog-action-hint">Expand</span>
-                    </div>
                 </button>
+                <div class="prog-foot">
+                        <span class="prog-price"><span class="prog-old">17,500</span>13,000 BIRR</span>
+                    <div class="prog-foot-actions">
+                        <button type="button" class="prog-details-btn">Details</button>
+                        <a href="https://t.me/nikoediting" target="_blank" rel="noopener noreferrer" class="prog-enroll-btn">Enroll →</a>
+                    </div>
+                </div>
                 <div class="prog-expand">
                     <div class="prog-expand-inner">
                         <div class="prog-expand-body">
@@ -2209,12 +2280,10 @@
             }
 
             /* =========================================================
-               4. ONE rAF-THROTTLED SCROLL HANDLER
+               4. ONE rAF-THROTTLED SCROLL HANDLER (WIPE + CURVE ONLY)
                ========================================================= */
-            const stageHero = document.getElementById('hero');
             const stageWipe = document.getElementById('wipe');
             const stageCurve = document.getElementById('curve');
-            const stageGather = document.getElementById('gather');
 
             let pCurve = 0;
             let scrollTicking = false;
@@ -2229,9 +2298,6 @@
 
             function updateScroll() {
                 scrollTicking = false;
-
-                const p1 = stageProgress(stageHero);
-                stageHero.style.setProperty('--p', p1.toFixed(4));
 
                 const p2 = stageProgress(stageWipe);
                 const wipe = Math.max(0, Math.min(1, p2 * 1.2));
@@ -2252,9 +2318,6 @@
                     const val = Math.round(interpolateSeries(SERIES, pCurve));
                     readoutEl.textContent = `${val}%`;
                 }
-
-                const p4 = stageProgress(stageGather);
-                stageGather.style.setProperty('--p', p4.toFixed(4));
             }
 
             window.addEventListener('scroll', () => {
@@ -2270,11 +2333,9 @@
                ========================================================= */
             const heroCanvas = document.getElementById('hero-canvas');
             const curveCanvas = document.getElementById('curve-canvas');
-            const gatherCanvas = document.getElementById('gather-canvas');
 
             const hCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
             const cCtx = curveCanvas ? curveCanvas.getContext('2d') : null;
-            const gCtx = gatherCanvas ? gatherCanvas.getContext('2d') : null;
 
             function sizeCanvas(canvas) {
                 if (!canvas) return;
@@ -2289,7 +2350,6 @@
             function resizeCanvases() {
                 sizeCanvas(heroCanvas);
                 sizeCanvas(curveCanvas);
-                sizeCanvas(gatherCanvas);
             }
             resizeCanvases();
 
@@ -2388,57 +2448,10 @@
                 cCtx.fill();
             }
 
-            // 3 nested wobbling molten forms (polar loop with two summed sines)
-            const forms = [
-                { base: 0.40, a1: 0.045, f1: 3, s1: 0.7, a2: 0.025, f2: 5, s2: 1.1 },
-                { base: 0.28, a1: 0.035, f1: 4, s1: -0.9, a2: 0.020, f2: 6, s2: 0.8 },
-                { base: 0.16, a1: 0.025, f1: 2, s1: 1.2, a2: 0.015, f2: 5, s2: -1.0 }
-            ];
-
-            function drawGather(t) {
-                if (!gCtx || !gatherCanvas) return;
-                const w = gatherCanvas.clientWidth;
-                const h = gatherCanvas.clientHeight;
-                gCtx.clearRect(0, 0, w, h);
-
-                const cx = w * 0.5;
-                const cy = h * 0.44;
-                const dim = Math.min(w, h) * 0.78;
-                const segments = 96;
-
-                forms.forEach((f) => {
-                    const baseR = f.base * dim;
-                    gCtx.beginPath();
-                    for (let i = 0; i <= segments; i++) {
-                        const theta = (i / segments) * Math.PI * 2;
-                        const mod =
-                            Math.sin(f.f1 * theta + t * f.s1) * (f.a1 * dim) +
-                            Math.sin(f.f2 * theta - t * f.s2) * (f.a2 * dim);
-                        const r = baseR + mod;
-                        const x = cx + Math.cos(theta) * r;
-                        const y = cy + Math.sin(theta) * r;
-                        if (i === 0) gCtx.moveTo(x, y);
-                        else gCtx.lineTo(x, y);
-                    }
-                    gCtx.closePath();
-
-                    const grad = gCtx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 1.18);
-                    grad.addColorStop(0, 'rgba(228, 75, 60, 0.16)');
-                    grad.addColorStop(1, 'rgba(228, 75, 60, 0)');
-                    gCtx.fillStyle = grad;
-                    gCtx.fill();
-
-                    gCtx.strokeStyle = 'rgba(228, 75, 60, 0.34)';
-                    gCtx.lineWidth = 1.2;
-                    gCtx.stroke();
-                });
-            }
-
             function renderLoop(now) {
                 const t = now * 0.001;
                 drawHero(t);
                 drawCurve(t);
-                drawGather(t);
                 requestAnimationFrame(renderLoop);
             }
             requestAnimationFrame(renderLoop);
@@ -2448,13 +2461,14 @@
                ========================================================= */
             document.querySelectorAll('.prog-card').forEach((card) => {
                 const trigger = card.querySelector('.prog-trigger');
-                const hint = card.querySelector('.prog-action-hint');
-                if (!trigger) return;
-                trigger.addEventListener('click', () => {
+                const detailsBtn = card.querySelector('.prog-details-btn');
+                const toggleCard = () => {
                     const isOpen = card.classList.toggle('is-open');
-                    trigger.setAttribute('aria-expanded', String(isOpen));
-                    if (hint) hint.textContent = isOpen ? 'Close' : 'Expand';
-                });
+                    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+                    if (detailsBtn) detailsBtn.textContent = isOpen ? 'Close' : 'Details';
+                };
+                if (trigger) trigger.addEventListener('click', toggleCard);
+                if (detailsBtn) detailsBtn.addEventListener('click', toggleCard);
             });
         })();
     </script>
